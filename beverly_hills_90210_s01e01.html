@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beverly Hills, 90210 — S01E01: Class of Beverly Hills</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --surface: #171a21;
+    --border: #262b36;
+    --text: #e6e8ee;
+    --muted: #98a1b3;
+    --accent: #f5b942;
+    --highlight-bg: rgba(245, 185, 66, 0.28);
+    --font-size: 17px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.75;
+    font-size: var(--font-size);
+  }
+  #progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: var(--accent);
+    z-index: 1000;
+    transition: width 0.08s linear;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: rgba(15, 17, 21, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+  }
+  .header-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+    color: var(--accent);
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #search {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    width: 190px;
+    outline: none;
+  }
+  #search:focus { border-color: var(--accent); }
+  .btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 24px 100px;
+  }
+  .hero {
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero .kicker {
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    margin: 0 0 12px;
+    font-size: 1.9rem;
+    line-height: 1.25;
+    color: #fff;
+  }
+  .hero p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+  .transcript {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .line {
+    margin: 0;
+    padding: 8px 14px;
+    border-left: 2px solid transparent;
+    border-radius: 4px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .line:hover {
+    background: var(--surface);
+    border-left-color: var(--border);
+  }
+  .line.dialogue {
+    border-left-color: rgba(245, 185, 66, 0.45);
+    background: rgba(23, 26, 33, 0.45);
+  }
+  mark {
+    background: var(--highlight-bg);
+    color: var(--accent);
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+  #match-count {
+    font-size: 0.8rem;
+    color: var(--muted);
+    min-width: 50px;
+    text-align: right;
+  }
+  #back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+  }
+  #back-to-top.show { display: flex; }
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<header>
+  <div class="header-inner">
+    <div class="brand">BEVERLY HILLS, 90210 · S01E01</div>
+    <div class="controls">
+      <input type="search" id="search" placeholder="Search transcript..." aria-label="Search transcript">
+      <span id="match-count"></span>
+      <button class="btn" id="font-dec" type="button" title="Decrease font size">A-</button>
+      <button class="btn" id="font-inc" type="button" title="Increase font size">A+</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="kicker">Beverly Hills, 90210 (1990–2000) · Season 1, Episode 1</div>
+    <h1>Class of Beverly Hills</h1>
+    <p>The Walsh Family moves to Beverly Hills, where the twins, Brenda and Brandon, meet new friends during their first week at West Beverly High School; Brandon falls for the most popular girl in the school while Brenda pretends to be ...</p>
+  </div>
+  <section class="transcript" id="transcript">
+<p class="line">Wake up. Wake up.<br>Wake up. Wake up.<br>Wake up.<br>First day of school.<br>Strange city. New house. No friends.<br>I&#x27;m psyched.<br>Not gonna work.<br>I have nothing to wear. Great.<br>No.</p>
+<p class="line">We&#x27;ve got a Sigalert on the Santa Monica 10 Freeway, eastbound.<br>One-hour delay due to a three-vehicle...</p>
+<p class="line">Honey! It&#x27;s gridlock out there.<br>I gotta run.</p>
+<p class="line">I&#x27;ll be down in a sec.</p>
+<p class="line">Mom, let&#x27;s go shopping today, and I&#x27;ll go to school tomorrow.<br>First impressions are incredibly important.</p>
+<p class="line">Honey, you can make a wonderful first impression.</p>
+<p class="line">Everybody here looks like they just stepped out of a music video.<br>I don&#x27;t even have the right hair.</p>
+<p class="line">Brandon, get up. Wake up.<br>You&#x27;re gonna make us late.</p>
+<p class="line">Give me one good reason.</p>
+<p class="line">You got to help me pick out something to wear.</p>
+<p class="line">What&#x27;s the difference?</p>
+<p class="line">Brandon, I know you were Mr Popularity back home, but I&#x27;m not gonna miss Minneapolis.<br>Nobody knows me here.<br>I could be anybody.<br>I could be somebody.</p>
+<p class="line">Like what? Homecoming Queen?</p>
+<p class="line">Right.</p>
+<p class="line">Hey, look, why not?<br>I mean, you&#x27;re cute enough.</p>
+<p class="line">Hey! You remember that black T-shirt you wore at Denise Baum&#x27;s Fourth of July party?<br>That was cool.</p>
+<p class="line">No.</p>
+<p class="line">Okay, fine.</p>
+<p class="line">So, she spends an hour in front of the mirror, and now she&#x27;s gotta go change her clothes.</p>
+<p class="line">Where&#x27;s the toaster?</p>
+<p class="line">I&#x27;ll skip breakfast.</p>
+<p class="line">I think we&#x27;re gonna need a raise in our allowance.</p>
+<p class="line dialogue">- Yeah.<br>- Yeah.</p>
+<p class="line">Yo, yo, this is the Flash, coming to you with over 500 nasty, jamming, body-slamming watts, on KWBH, the voice of West Beverly High.<br>Come on, let&#x27;s go, let&#x27;s go!</p>
+<p class="line">Welcome, incoming freshmen.</p>
+<p class="line">I love this place!</p>
+<p class="line">They gave you a license?</p>
+<p class="line dialogue">- Hi, Steve.</p>
+<p class="line dialogue">- Where you been all summer?<br>I tried calling you like 300 times.</p>
+<p class="line dialogue">- You got a nose job.</p>
+<p class="line dialogue">- Yeah, I did.</p>
+<p class="line">It looks good.</p>
+<p class="line dialogue">- Big improvement, huh?</p>
+<p class="line dialogue">- Well, yeah, they took about a foot off.</p>
+<p class="line">Now I know why I broke up with you.</p>
+<p class="line">Oh, hey, get off it. Hey.<br>I&#x27;m the guy that taught you how to work that clutch.</p>
+<p class="line">I drive an automatic, thank you very much.</p>
+<p class="line">Figures.</p>
+<p class="line">Bye-bye.</p>
+<p class="line dialogue">- Bye.<br>- Bye.</p>
+<p class="line dialogue">- Look for me at lunch, okay?</p>
+<p class="line dialogue">- Sure.</p>
+<p class="line">I don&#x27;t wanna look like some geek without any friends.</p>
+<p class="line">Great. Together we&#x27;ll look like two geeks without any friends.</p>
+<p class="line">A joke, okay?</p>
+<p class="line">We&#x27;re supposed to check in here.</p>
+<p class="line">Swim team, sports editor of your school paper, all-state cross country, and you still managed to keep a 3.8.<br>Drama club, student council, almost a straight-A student.</p>
+<p class="line">Yeah, well, I help her with her homework a little.</p>
+<p class="line">You&#x27;re both used to doing well. You&#x27;re both achievers.<br>And I don&#x27;t want to diminish your accomplishment, guys, but I don&#x27;t want to kid you either.<br>West Beverly High is tough.<br>The kids are very competitive.<br>So, if you have any problems, academic or otherwise, come talk to me.<br>That&#x27;s what I&#x27;m here for.<br>Now, get going. I don&#x27;t want you to be late for your first class.</p>
+<p class="line">Mr Clayton, would you please explain to this young man our new restrictions on leather this year?</p>
+<p class="line dialogue">- Hey, what&#x27;s up, Scott?</p>
+<p class="line dialogue">- I can&#x27;t find my locker. Number 15-33.<br>This place is huge, like five times as big as junior high.</p>
+<p class="line">Yeah, I know, the steps are even bigger, but the babes are outrageous.</p>
+<p class="line">Choose your seat with care.<br>The person sitting next to you will be your lab partner for the rest of the semester.</p>
+<p class="line dialogue">- Sorry, it&#x27;s taken.</p>
+<p class="line dialogue">- By who?</p>
+<p class="line">By that girl.</p>
+<p class="line">Over here. I saved you a seat.</p>
+<p class="line">Look, I think you have me confused with somebody else.</p>
+<p class="line dialogue">- That&#x27;s okay, I&#x27;m being friendly.</p>
+<p class="line dialogue">- Oh, thanks.</p>
+<p class="line dialogue">- My name is Brenda.</p>
+<p class="line dialogue">- I&#x27;m Kelly.</p>
+<p class="line">Hi.</p>
+<p class="line dialogue">- Are you smart?</p>
+<p class="line dialogue">- Sort of.</p>
+<p class="line">Great. This class is a real bitch.<br>I need all the help I can get.</p>
+<p class="line">How bogus. Lady gets paid to speak her native tongue.</p>
+<p class="line">Excuse me. Is Andrea Zuckerman around?</p>
+<p class="line">I am she.</p>
+<p class="line">We&#x27;re in Spanish together. I&#x27;m Brandon.</p>
+<p class="line dialogue">- So, I want to write for the paper.</p>
+<p class="line dialogue">- Can you write?</p>
+<p class="line">Well, I was the sports editor at my old school in Minneapolis.</p>
+<p class="line">Great.<br>Which story would you like to cover?<br>The toxic waste disposal in our chemistry classes, or the girls&#x27; water polo match against Beverly High?</p>
+<p class="line">Well, we didn&#x27;t have a girls&#x27; water polo team back home, so I&#x27;ll take the new experience.<br>What time does the game start?</p>
+<p class="line">You definitely failed my test.</p>
+<p class="line">I don&#x27;t get it.</p>
+<p class="line">You see, whenever a guy wants to work on the school paper, I ask him, &quot;Do you want to cover the girls&#x27; water polo match, or do you want to do the toxic waste story?&quot;<br>Not one guy has ever wanted to do the toxic waste story.</p>
+<p class="line dialogue">- Why is that, Brandon?</p>
+<p class="line dialogue">- Human nature.</p>
+<p class="line">No offence, but this is the top-ranked high school paper in the country, and I intend to keep it that way, so I suggest you put aside your dreams of editing the swimsuit issue of Sports Illustrated.<br>We are talking long hours, major deadlines and total commitment.<br>Still interested?</p>
+<p class="line dialogue">- Wow, you are intense.</p>
+<p class="line dialogue">- I know.<br>But that&#x27;s what it takes to do what we do around here.<br>So, if you&#x27;re not willing to make the sacrifices, I totally understand.</p>
+<p class="line">Guess I should start by interviewing the janitor, huh?</p>
+<p class="line">Custodial Engineer.<br>And, Brandon,</p>
+<p class="line dialogue">- nice meeting you.</p>
+<p class="line dialogue">- Nice meeting you, too.</p>
+<p class="line">You know, it&#x27;s a good thing you met me when you did.<br>West Beverly isn&#x27;t like other schools.<br>Kids here are richer.<br>Some of their parents are celebs.<br>So, it&#x27;s definitely not your normal high school.<br>And socially it&#x27;s really intense.<br>You make one false move and you&#x27;re history.<br>I mean, if people here saw you eating lunch alone today, like that guy over there...</p>
+<p class="line">You know, I had a lot of great friends at my old school.</p>
+<p class="line dialogue">- In Minneapolis?</p>
+<p class="line dialogue">- Yeah.</p>
+<p class="line dialogue">- Hi.<br>- Hi.</p>
+<p class="line">But it&#x27;s so cold.<br>I could never deal with cold.</p>
+<p class="line dialogue">- You&#x27;d get over it.</p>
+<p class="line dialogue">- Oh, I&#x27;d get fat.</p>
+<p class="line">Yeah, it&#x27;s great. I mean, all winter you can eat whatever you want,</p>
+<p class="line dialogue">- and then hide it under bulky sweaters.</p>
+<p class="line dialogue">- That&#x27;s definitely not Beverly Hills.<br>Somebody here is always throwing a pool party, so you never really get a chance to pig out, you know?</p>
+<p class="line">I can&#x27;t believe we&#x27;ve got all this reading.<br>The Great Gatsby by next week. That&#x27;s an 11th grade book.</p>
+<p class="line">Yeah, plus Trig, History, French, Biology. It&#x27;s outrageous.</p>
+<p class="line">What&#x27;s gonna happen to our social lives?</p>
+<p class="line">I&#x27;m asking my mother for a tutor.<br>If you screw up in the ninth grade, you can permanently damage your high school GPA.</p>
+<p class="line">Think fast!</p>
+<p class="line">I hate jocks.</p>
+<p class="line dialogue">- Good job, man.<br>- Yes.</p>
+<p class="line">Nailed him.</p>
+<p class="line">&quot;Back-to-school jam, Friday. 150 Summit Lane.&quot;</p>
+<p class="line">Yes! Yes, we&#x27;re there. We are there.</p>
+<p class="line">Oh, my God, that&#x27;s Marianne Moore&#x27;s house.<br>She&#x27;s incredibly rich, but such a party girl.<br>I hear her house is so big, you need a map to get around.<br>I cannot believe she&#x27;s inviting the whole school.<br>I mean, that must be 1,800 people.</p>
+<p class="line">Well, make that 1,300.</p>
+<p class="line dialogue">- Wanna go together?</p>
+<p class="line dialogue">- Yeah, sure.</p>
+<p class="line">Great.</p>
+<p class="line">We&#x27;re still going.</p>
+<p class="line">God, I can&#x27;t believe we made it through the first day of school.<br>So, what did you think?</p>
+<p class="line">We&#x27;re definitely not in Minneapolis any more.</p>
+<p class="line dialogue">- What did you think?</p>
+<p class="line dialogue">- It&#x27;s weird not knowing anybody.<br>It&#x27;s like, I don&#x27;t know who they are, they don&#x27;t know who I am.<br>I don&#x27;t know. I kind of got the feeling that people wanted to say hello to me, but they were afraid to.</p>
+<p class="line">Yeah, I know what you mean.<br>I was getting those kind of looks all day.</p>
+<p class="line dialogue">- So, are we gonna hit this party?</p>
+<p class="line dialogue">- Definitely.</p>
+<p class="line">So, what time do you think we should go there?<br>I mean, I think it would be very uncool if we showed up before 10:00.</p>
+<p class="line">Actually, I&#x27;ve sort of already made plans.</p>
+<p class="line dialogue">- With who?</p>
+<p class="line dialogue">- Just some friends.<br>We&#x27;re all going together. Kind of a girl thing.</p>
+<p class="line dialogue">- But you should join us if you want to.</p>
+<p class="line dialogue">- No, no, no, that&#x27;s all right.<br>You go ahead and have a good time.</p>
+<p class="line dialogue">- Really? You won&#x27;t be upset?</p>
+<p class="line dialogue">- Upset?<br>Am I the kind of person that gets upset?<br>Seriously, it&#x27;s no big deal.<br>I&#x27;ll see you there.</p>
+<p class="line">Oh, my God.<br>I would die if my mom did that to me.</p>
+<p class="line">Give her a break, she&#x27;s from out of town.</p>
+<p class="line">Mom, this is Kelly. Kelly, this is my mom.</p>
+<p class="line dialogue">- Hi, Kelly.<br>- Hi.</p>
+<p class="line">This is Donna and Cathy and Michelle.</p>
+<p class="line dialogue">- Hi.<br>- Hi.</p>
+<p class="line">Hi. Well, it&#x27;s nice to meet you.<br>You look like you&#x27;re ready to have a real good time.<br>When&#x27;s your curfew?</p>
+<p class="line">Excuse me?</p>
+<p class="line">Mom, I told you.</p>
+<p class="line">Midnight, okay?</p>
+<p class="line">12:30.</p>
+<p class="line">12:15.</p>
+<p class="line">That was so embarrassing.</p>
+<p class="line">Here you go, buddy. I know just where to put it.</p>
+<p class="line">Hey, Steve.</p>
+<p class="line dialogue">- Brandon. How you doing?</p>
+<p class="line dialogue">- Good. Nice car.</p>
+<p class="line">Well, you gotta have something to live for, right?<br>So, what&#x27;s the deal with this girl?<br>I mean, does she have parents?</p>
+<p class="line dialogue">- Hop in.</p>
+<p class="line dialogue">- All right.</p>
+<p class="line">Welcome to West Beverly High.</p>
+<p class="line">Hey, Kelly, you&#x27;re looking good.</p>
+<p class="line">He has never said hello to me before.</p>
+<p class="line">Okay, so it changed your life.</p>
+<p class="line">Hey, maybe I should have the bump taken off mine.</p>
+<p class="line">I had a deviated septum.</p>
+<p class="line dialogue">- Rhinoplasty, you know.</p>
+<p class="line dialogue">- A nose job?</p>
+<p class="line dialogue">- It&#x27;s beautiful.</p>
+<p class="line dialogue">- It is, isn&#x27;t it?<br>God, I wish I looked like this when I was a freshman.</p>
+<p class="line">See? I decided on this one.</p>
+<p class="line">I like this one.</p>
+<p class="line dialogue">- Who are you waving to?</p>
+<p class="line dialogue">- My brother, Brandon.</p>
+<p class="line">Oh, he&#x27;s cute.</p>
+<p class="line">Oh, God, he&#x27;s hanging out with Steve Sanders.</p>
+<p class="line dialogue">- Who&#x27;s that?</p>
+<p class="line dialogue">- My ex.<br>He&#x27;s having a tough time getting the message that it&#x27;s O-V-E-R.</p>
+<p class="line">My sister over there.<br>She&#x27;s hanging out with Kelly Taylor.</p>
+<p class="line dialogue">- The blonde?</p>
+<p class="line dialogue">- Yeah.</p>
+<p class="line dialogue">- She&#x27;s cute.</p>
+<p class="line dialogue">- Yeah, that&#x27;s my ex-girlfriend.</p>
+<p class="line dialogue">- What happened?</p>
+<p class="line dialogue">- I dumped her.</p>
+<p class="line">I&#x27;ll bet you in another couple of hours girls will be taking their tops off.</p>
+<p class="line dialogue">- Oh, you think?</p>
+<p class="line dialogue">- Oh, definitely.</p>
+<p class="line">Oh, but we&#x27;re not gonna be here.<br>My mother&#x27;s coming to pick us up at 11:00.</p>
+<p class="line">If I see flesh, I&#x27;m staying.</p>
+<p class="line">Hey, what&#x27;s up, dudes?</p>
+<p class="line">I think we should leave.<br>I don&#x27;t feel welcome.</p>
+<p class="line">Look, would you just relax and have some punch or something?</p>
+<p class="line dialogue">- There&#x27;s that girl I was telling you about.</p>
+<p class="line dialogue">- Where?</p>
+<p class="line dialogue">- The blonde!</p>
+<p class="line dialogue">- Wow.</p>
+<p class="line dialogue">- I wonder if she&#x27;d go for younger guys.</p>
+<p class="line dialogue">- Oh, I doubt it.</p>
+<p class="line">I&#x27;m gonna move a little closer to her.</p>
+<p class="line">What about me?</p>
+<p class="line">Mingle.</p>
+<p class="line">No freshmen!</p>
+<p class="line">Excuse me, are you here by yourself?</p>
+<p class="line">I don&#x27;t believe it. I&#x27;m here by myself, too.</p>
+<p class="line dialogue">- This party really sucks.</p>
+<p class="line dialogue">- I know.<br>I mean, for someone who doesn&#x27;t know anybody.</p>
+<p class="line">Why don&#x27;t you know anyone?<br>Don&#x27;t you go to Beverly or West Beverly High?</p>
+<p class="line">I go to West Beverly, but I just moved here.</p>
+<p class="line dialogue">- Lucky you.</p>
+<p class="line dialogue">- Yeah.</p>
+<p class="line">So what&#x27;s your story?</p>
+<p class="line">You&#x27;re sexy.</p>
+<p class="line">Thanks. So are you.</p>
+<p class="line dialogue">- Do you wanna dance?</p>
+<p class="line dialogue">- Sure.</p>
+<p class="line">Right here?</p>
+<p class="line dialogue">- Okay.<br>- Okay.</p>
+<p class="line">You know, these parties, I hate them.<br>Every year, same crowd, same people.</p>
+<p class="line dialogue">- So why do you come?</p>
+<p class="line dialogue">- I had no choice.</p>
+<p class="line">Why not?</p>
+<p class="line">It&#x27;s my house.</p>
+<p class="line">Wait a minute. Whoa, whoa, whoa, hold it. This is your party?</p>
+<p class="line">Wait, don&#x27;t. You smell so good.<br>What is that you&#x27;re wearing?</p>
+<p class="line">I don&#x27;t know. Tide?</p>
+<p class="line dialogue">- So what&#x27;s your name?</p>
+<p class="line dialogue">- Marianne.</p>
+<p class="line dialogue">- What&#x27;s your name?</p>
+<p class="line dialogue">- Brandon.</p>
+<p class="line dialogue">- Hi, Brandon.</p>
+<p class="line dialogue">- Hi.</p>
+<p class="line">So, isn&#x27;t this kind of weird?<br>Not talking to anybody at your own party?</p>
+<p class="line">I don&#x27;t know, I mean, my parents tell me to be social.<br>God knows they are.<br>I mean, just because I&#x27;m popular doesn&#x27;t mean I have to like everybody.</p>
+<p class="line dialogue">- Well, it was nice meeting you.</p>
+<p class="line dialogue">- Hey, hey, wait a second.</p>
+<p class="line dialogue">- Could I call you sometime?</p>
+<p class="line dialogue">- Sure.<br>Anytime.</p>
+<p class="line">Try not to smear it.</p>
+<p class="line">Everybody, go for it!</p>
+<p class="line">What we have to do is get ourselves some fake IDs, get into some clubs, meet some older guys.</p>
+<p class="line dialogue">- Do you really think we&#x27;d pass as 21?</p>
+<p class="line dialogue">- Oh, definitely.<br>It&#x27;s all in the attitude.</p>
+<p class="line">Hey, hey.</p>
+<p class="line dialogue">- Hi.<br>- Hi.</p>
+<p class="line">You wanna dance?</p>
+<p class="line">No, thanks. I&#x27;m fine right here.</p>
+<p class="line">Oh, come on. Everybody&#x27;s dancing.</p>
+<p class="line">What do you want from me?<br>I said I don&#x27;t wanna dance.</p>
+<p class="line dialogue">- You are so cold, you know that?</p>
+<p class="line dialogue">- Get over it, Steve.</p>
+<p class="line">No, get over yourself!</p>
+<p class="line dialogue">- You&#x27;re really strong.</p>
+<p class="line dialogue">- All right, Kelly.</p>
+<p class="line">Hey.</p>
+<p class="line dialogue">- You know her?</p>
+<p class="line dialogue">- Yeah, I know her.</p>
+<p class="line">She&#x27;s hot.</p>
+<p class="line">She is the biggest bitch at West Beverly High.<br>I should know, I went out with her for a year.</p>
+<p class="line dialogue">- Well, what happened?</p>
+<p class="line dialogue">- I dumped her.<br>She&#x27;s lousy in bed.<br>She&#x27;s got a nasty personality.</p>
+<p class="line dialogue">- I could live with that.</p>
+<p class="line dialogue">- Who are you?</p>
+<p class="line dialogue">- Oh, David Silver.</p>
+<p class="line dialogue">- Steve Sanders.</p>
+<p class="line">Wait a second. Wait, wait, your mom, she&#x27;s not Samantha Sanders, from The Hartley House?<br>I grew up watching that show in reruns.<br>For five years she was on channel four at 7:30, then channel seven at 6:30, and then she was on twice a day, once at 9:00 in the morning and once at 5:30.</p>
+<p class="line">All right, I get the point.</p>
+<p class="line">I gotta tell you, I love your mom.<br>I mean, she is, like, the perfect mom.</p>
+<p class="line">Look, I hate to break your heart, but my mom, she&#x27;s not the perfect mom, and that ain&#x27;t the perfect girl.</p>
+<p class="line">My ride.</p>
+<p class="line">Scott.<br>Scott.<br>Have you seen a friend of mine?<br>He&#x27;s kind of skinny and wet.</p>
+<p class="line">You ditched me, you dork.</p>
+<p class="line">Hey, wait up!</p>
+<p class="line">Oh, come on, I&#x27;m all right. I can drive! I can...</p>
+<p class="line">Hey, come on, man.</p>
+<p class="line dialogue">- Hey, let&#x27;s not get crazy, all right?</p>
+<p class="line dialogue">- Got him.</p>
+<p class="line">Dude, you&#x27;re not driving. You&#x27;re trashed.</p>
+<p class="line">There&#x27;s my buddy, he&#x27;ll drive me home.</p>
+<p class="line dialogue">- Hey, guy.</p>
+<p class="line dialogue">- I can&#x27;t do...</p>
+<p class="line">This is my car.</p>
+<p class="line">Oh, my God.</p>
+<p class="line">Here are the car keys, bud.</p>
+<p class="line dialogue">- Hey, sober up!</p>
+<p class="line dialogue">- Thanks, dude.</p>
+<p class="line dialogue">- Thanks a lot.</p>
+<p class="line dialogue">- Oh, watch my feet!</p>
+<p class="line dialogue">- So, where do you live?</p>
+<p class="line dialogue">- I live at Doheny Road, 4203.</p>
+<p class="line dialogue">- Look, I don&#x27;t think I can do this.</p>
+<p class="line dialogue">- Oh, sure.<br>Just put the gas in the ignition and step on the key.</p>
+<p class="line">Okay, but before we get going, I just have to tell you one thing.</p>
+<p class="line">What?</p>
+<p class="line">I don&#x27;t have my license.<br>Is that a problem for you?</p>
+<p class="line">Guess not.</p>
+<p class="line">Yeah, baby. Yeah.<br>I need some air.</p>
+<p class="line">Hey, hey, don&#x27;t do that!<br>Hey! Wait.</p>
+<p class="line">Hey, hey! Where&#x27;d you learn how to drive, man?</p>
+<p class="line">Look, I&#x27;m doing better than you could, and I don&#x27;t even know how.<br>I can&#x27;t believe you&#x27;d buy a car like this and even think of driving home drunk.</p>
+<p class="line">I&#x27;m not driving, you&#x27;re driving.</p>
+<p class="line">Hey, how&#x27;s it going?</p>
+<p class="line">Oh, my God.</p>
+<p class="line">Hey, Steve, there&#x27;s some geek driving your car!</p>
+<p class="line">She told you.</p>
+<p class="line">Sit up. There&#x27;s a cop behind us.</p>
+<p class="line">Wildcats number one!</p>
+<p class="line">It&#x27;s not funny.</p>
+<p class="line dialogue">- I&#x27;m fine.</p>
+<p class="line dialogue">- Come on.</p>
+<p class="line">All right, all right. I&#x27;m all right.<br>Thanks a lot, buddy.<br>I&#x27;m gonna remember you for this.</p>
+<p class="line">No problem. Catch you later.</p>
+<p class="line dialogue">- So, you must be pretty excited.</p>
+<p class="line dialogue">- Why?</p>
+<p class="line">You get to see Marianne today.</p>
+<p class="line">Oh, jeez, will you stop with that, already?</p>
+<p class="line">Hey, you&#x27;re the one who&#x27;s been talking about her all weekend long.<br>&quot;Do you think she&#x27;s pretty, Brenda? I mean, really pretty?&quot;<br>&quot;Do you think that she would go out with me?&quot;</p>
+<p class="line dialogue">- Wish I met somebody at the party.</p>
+<p class="line dialogue">- You will.</p>
+<p class="line">Oh, I don&#x27;t know, Brend.<br>We&#x27;re so different.</p>
+<p class="line dialogue">- I mean, she&#x27;s so rich and we&#x27;re so...</p>
+<p class="line dialogue">- Normal?</p>
+<p class="line">Yeah.<br>How could I know if she&#x27;s even serious?<br>I mean, she probably talked to a million guys that night.</p>
+<p class="line">Are you kidding? She would be lucky to have a date with you.</p>
+<p class="line">You&#x27;re just saying that &#x27;cause you&#x27;re my sister,</p>
+<p class="line dialogue">- and you have to say things like that.</p>
+<p class="line dialogue">- I do not.<br>I&#x27;m saying that objectively, as a girl.</p>
+<p class="line">Oh, that&#x27;s right, you are a girl.<br>I forgot about that for a second.</p>
+<p class="line">Yo, yo! And now for the morning Flash report.<br>Friday night&#x27;s party at Marianne Moore&#x27;s house was...<br>Yeah, and we already have a contender for the Flash-man of the year, a major waste case, Steve Sanders.<br>Remember much, Steve?</p>
+<p class="line">Try not to stare too much.</p>
+<p class="line dialogue">- How&#x27;s it going?</p>
+<p class="line dialogue">- Not too well.<br>Listen, did you see the guy who drove me home from that party?</p>
+<p class="line dialogue">- No, why? What happened?</p>
+<p class="line dialogue">- Somebody...<br>Somebody totaled my car.</p>
+<p class="line">What did she say?</p>
+<p class="line">I think she wants you to be the butcher man.</p>
+<p class="line">What?</p>
+<p class="line">Look, I don&#x27;t want to be the butcher man, okay?<br>Yo estoy vegetarian.</p>
+<p class="line">He&#x27;s gonna kill me. I&#x27;m just waiting to die.</p>
+<p class="line">I can&#x27;t believe you actually drove his Vette.<br>Where did you learn how to drive?</p>
+<p class="line">Well, my dad lets me drive his Vette sometimes.<br>That&#x27;s what happens when your parents get divorced, your dad lets you do incredibly stupid things because he only sees you on weekends.</p>
+<p class="line">Doln had thought that the chemical formula for water was HO.<br>&quot;Ho.&quot; Ho, indeed.</p>
+<p class="line dialogue">- Wow, this is going to be great.</p>
+<p class="line dialogue">- Let me see.</p>
+<p class="line">No, not yet.<br>You are gonna be able to get into any club in town with this.<br>I&#x27;m such an artist.</p>
+<p class="line">Excuse me, ladies, in the back of the room.<br>I&#x27;m not in the mood to lecture preschoolers, so either have the courtesy to pay attention, or get out of my class now.</p>
+<p class="line">I&#x27;ll show you at lunch, okay?</p>
+<p class="line">Wow, 1969.<br>Do you think anybody would really believe it?<br>I mean, that I&#x27;m that old?</p>
+<p class="line">First of all, nobody here even knows what a Minnesota driver&#x27;s license looks like.<br>And anyway, I think it all depends on whether the doorman thinks you&#x27;re cute or not.</p>
+<p class="line">It&#x27;s against the law. I&#x27;ve never broken a law before.<br>God, I am such a wuss.</p>
+<p class="line">Look, the worst that can happen is they don&#x27;t let you in.</p>
+<p class="line dialogue">- So, when are we gonna test this out?</p>
+<p class="line dialogue">- Saturday night.<br>The Blue Iguana. Are we there?</p>
+<p class="line">Definitely.</p>
+<p class="line dialogue">- Yes.</p>
+<p class="line dialogue">- All right.</p>
+<p class="line">Marianne.<br>Marianne.</p>
+<p class="line dialogue">- Hi.<br>- Hi.</p>
+<p class="line">What are you doing sitting way out here?</p>
+<p class="line">It&#x27;s my reserved table.</p>
+<p class="line dialogue">- Mind if I sit down?</p>
+<p class="line dialogue">- No. Go for it.</p>
+<p class="line dialogue">- Great party the other night.</p>
+<p class="line dialogue">- I thought you said you had a lousy time.</p>
+<p class="line">No, I meant the part where I met you.</p>
+<p class="line">Oh. Thanks.</p>
+<p class="line">Listen, do you wanna go to Paris for the weekend?<br>I think if we leave Friday night, we can make it back by late Monday morning.<br>I&#x27;ll only have to miss two classes.</p>
+<p class="line">Seriously?</p>
+<p class="line">No, no, not seriously.<br>No, no, no, this... We can do it. It is possible.<br>No, no, no, I was... I was kidding. Really.</p>
+<p class="line">Hey, why don&#x27;t we save Paris for another weekend, maybe go someplace a little more local, like, Saturday night, maybe around 8:00.</p>
+<p class="line">Okay. Sounds great.</p>
+<p class="line dialogue">- You know where I live.</p>
+<p class="line dialogue">- Great.</p>
+<p class="line">You wanna trade for a peanut butter and jelly?<br>Do you know any good places to go for dinner, like, on a Saturday night?</p>
+<p class="line">Wait a second. Where&#x27;s the article on toxic waste?</p>
+<p class="line dialogue">- I&#x27;m holding page one.</p>
+<p class="line dialogue">- I&#x27;m on it. I&#x27;m on it.<br>I just need to talk to Mr Ridley about some chemistry facts.</p>
+<p class="line">Brandon, come on. We are on a deadline.</p>
+<p class="line dialogue">- I know deadlines.</p>
+<p class="line dialogue">- Tomorrow, or I do it myself.</p>
+<p class="line dialogue">- It&#x27;s my reputation on the line.</p>
+<p class="line dialogue">- Okay!</p>
+<p class="line">So, why weren&#x27;t you at Marianne Moore&#x27;s party the other night?</p>
+<p class="line dialogue">- Brandon, I never go to parties.</p>
+<p class="line dialogue">- Why not?</p>
+<p class="line">Because hanging out with a bunch of people acting stupid is not gonna get me into the lvy League.</p>
+<p class="line">Don&#x27;t you have anything else in your life besides school?</p>
+<p class="line">Brandon, who has the time?<br>I already spend 10 hours of community service a week.<br>That the lvies love.</p>
+<p class="line">Yeah.</p>
+<p class="line dialogue">- Moonshadows.</p>
+<p class="line dialogue">- Excuse me?</p>
+<p class="line">It&#x27;s in Malibu. Very romantic.</p>
+<p class="line">Thanks.</p>
+<p class="line">Is she special?</p>
+<p class="line">I don&#x27;t know. She could be.</p>
+<p class="line">Oh boy, this place is a disaster.</p>
+<p class="line">This is the way I keep things organized.</p>
+<p class="line">You didn&#x27;t wear this much make-up in Minneapolis.</p>
+<p class="line">I know. It looks hot, doesn&#x27;t it?</p>
+<p class="line">Honey, you don&#x27;t need a lot of make-up.</p>
+<p class="line">Mom, this is Beverly Hills. You gotta be a little glamorous.</p>
+<p class="line">You know, you could borrow any of my make-up anytime you want.</p>
+<p class="line dialogue">- So, whose party is it this time?</p>
+<p class="line dialogue">- I don&#x27;t know.</p>
+<p class="line">Is Kelly driving?<br>Well, I&#x27;ll just get the address from her.</p>
+<p class="line">You know, parents in Beverly Hills let their kids go where they want and do what they want.<br>They&#x27;re treated like adults.</p>
+<p class="line">Except they&#x27;re not. You&#x27;re not.</p>
+<p class="line">Look, Mom, you know that you can trust me.</p>
+<p class="line">Fine, fine, I&#x27;ll give you Kelly&#x27;s number.<br>Listen, I want you home by 12:00. I&#x27;m serious.</p>
+<p class="line dialogue">- 12:45.</p>
+<p class="line dialogue">- 12:15.</p>
+<p class="line dialogue">- Hi.<br>- Hi.</p>
+<p class="line">How&#x27;s it going?<br>IDs. IDs. Thank you.<br>Thank you.<br>Let&#x27;s see some IDs, ladies.</p>
+<p class="line dialogue">- Come on, give us a break, okay?</p>
+<p class="line dialogue">- Give me a break, all right?</p>
+<p class="line dialogue">- Oh, I&#x27;m so sure.</p>
+<p class="line dialogue">- We were here last week.</p>
+<p class="line">Is he serious?</p>
+<p class="line">Okay, you in.</p>
+<p class="line dialogue">- See you guys inside.</p>
+<p class="line dialogue">- Bye.</p>
+<p class="line dialogue">- Sorry.</p>
+<p class="line dialogue">- What?</p>
+<p class="line dialogue">- Do the addition. I am 21.</p>
+<p class="line dialogue">- Let&#x27;s see it again.<br>This is what they tell me to do with fake IDs.</p>
+<p class="line">You slime.</p>
+<p class="line">Come back in about five years.</p>
+<p class="line dialogue">- Brenda!</p>
+<p class="line dialogue">- Let&#x27;s just go, Kelly.</p>
+<p class="line dialogue">- Come on.<br>- Come on.</p>
+<p class="line">What about Brenda?</p>
+<p class="line dialogue">- Have you seen them? Blonde...</p>
+<p class="line dialogue">- No, no, no.</p>
+<p class="line">Hey, what&#x27;s the problem?</p>
+<p class="line dialogue">- What?</p>
+<p class="line dialogue">- I didn&#x27;t see anybody, I&#x27;m sorry.</p>
+<p class="line dialogue">- Relax. I&#x27;m not gonna bite.</p>
+<p class="line dialogue">- I&#x27;m sorry.</p>
+<p class="line">You just look upset.</p>
+<p class="line">Oh, it&#x27;s just that my friends, they ditched me.</p>
+<p class="line dialogue">- Can I buy you a drink or something?</p>
+<p class="line dialogue">- No, no. I have to call my...<br>I mean, I have to call a cab or something.</p>
+<p class="line">Oh, come on. One drink.<br>I&#x27;m a nice guy, honest. Come on.</p>
+<p class="line">I don&#x27;t know.</p>
+<p class="line">What&#x27;ll you have?</p>
+<p class="line dialogue">- Can I get you anything?</p>
+<p class="line dialogue">- Let&#x27;s see, I&#x27;ll have a...<br>A...</p>
+<p class="line">This isn&#x27;t a trick question.</p>
+<p class="line dialogue">- A banana daiquiri.</p>
+<p class="line dialogue">- Interesting choice.<br>And I&#x27;ll have a Tanqueray and tonic.</p>
+<p class="line dialogue">- So, what&#x27;s yo</p>
+  </section>
+</main>
+<button id="back-to-top" type="button" title="Back to top">↑</button>
+<script>
+  const progressBar = document.getElementById('progress-bar');
+  const backToTop = document.getElementById('back-to-top');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = pct + '%';
+    backToTop.classList.toggle('show', scrollTop > 400);
+  });
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  let fontSize = 17;
+  const setFontSize = (sz) => {
+    fontSize = Math.max(13, Math.min(26, sz));
+    document.documentElement.style.setProperty('--font-size', fontSize + 'px');
+  };
+  document.getElementById('font-dec').addEventListener('click', () => setFontSize(fontSize - 1));
+  document.getElementById('font-inc').addEventListener('click', () => setFontSize(fontSize + 1));
+
+  const lines = Array.from(document.querySelectorAll('#transcript .line'));
+  const originals = lines.map(el => el.innerHTML);
+  const searchInput = document.getElementById('search');
+  const matchCount = document.getElementById('match-count');
+
+  const escapeRegExp = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim();
+    if (!q) {
+      lines.forEach((el, i) => { el.innerHTML = originals[i]; el.style.display = ''; });
+      matchCount.textContent = '';
+      return;
+    }
+    const regex = new RegExp(`(${escapeRegExp(q)})`, 'gi');
+    let count = 0;
+    lines.forEach((el, i) => {
+      const orig = originals[i];
+      const matches = el.textContent.match(regex);
+      if (matches) {
+        count += matches.length;
+        el.innerHTML = orig.replace(regex, '<mark>$1</mark>');
+        el.style.display = '';
+      } else {
+        el.innerHTML = orig;
+        el.style.display = '';
+      }
+    });
+    matchCount.textContent = `${count} found`;
+  });
+</script>
+</body>
+</html>

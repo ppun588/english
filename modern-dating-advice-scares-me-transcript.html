@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>modern dating advice scares me — Transcript</title>
+<style>
+  :root {
+    --bg-primary: #121316;
+    --bg-secondary: #1a1c21;
+    --bg-tertiary: #22252c;
+    --bg-sponsor: #181a1f;
+    --border-color: #2b2f38;
+    --text-primary: #e6e8ec;
+    --text-secondary: #a0a6b3;
+    --text-muted: #6e7585;
+    --accent: #e58ca8;
+    --accent-dim: rgba(229, 140, 168, 0.14);
+    --sponsor-accent: #8c96a8;
+    --font-size: 20px;
+    --line-height: 1.8;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    padding-bottom: 100px;
+  }
+
+  /* Top Control Bar */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(18, 19, 22, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 24px;
+  }
+
+  .top-bar-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .doc-badge {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .search-input {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    width: 200px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-input:focus {
+    border-color: var(--accent);
+  }
+
+  .btn {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+    user-select: none;
+  }
+
+  .btn:hover {
+    background-color: var(--bg-tertiary);
+    border-color: #3d4350;
+  }
+
+  .btn.active {
+    background-color: var(--accent-dim);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Container */
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 36px 24px 0;
+  }
+
+  /* Header */
+  header.doc-header {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  header.doc-header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .doc-subtitle {
+    color: var(--text-secondary);
+    font-size: 15px;
+  }
+
+  /* Table of Contents */
+  .toc-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 40px;
+  }
+
+  .toc-header {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+  }
+
+  .toc-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 8px 20px;
+  }
+
+  .toc-list li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--text-primary);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 14.5px;
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  .toc-list li a:hover {
+    background-color: var(--bg-tertiary);
+    color: var(--accent);
+  }
+
+  .toc-time {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* Topic Sections */
+  .topic-section {
+    margin-bottom: 48px;
+    scroll-margin-top: 76px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .section-header h2 {
+    font-size: 21px;
+    font-weight: 650;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+
+  .section-time {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Transcript Blocks */
+  .utterance-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .utterance {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px 24px;
+    transition: border-color 0.15s;
+  }
+
+  .utterance:hover {
+    border-color: #383e4a;
+  }
+
+  .utterance.sponsor {
+    background-color: var(--bg-sponsor);
+    border-style: dashed;
+    border-color: #2f3440;
+  }
+
+  .utterance.sponsor.dimmed {
+    opacity: 0.45;
+  }
+
+  .meta-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .timestamp {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background-color: var(--bg-tertiary);
+    padding: 2px 9px;
+    border-radius: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .utterance.sponsor .timestamp {
+    color: var(--sponsor-accent);
+  }
+
+  .transcript-text {
+    font-size: var(--font-size);
+    line-height: var(--line-height);
+    color: var(--text-primary);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  mark {
+    background-color: rgba(229, 140, 168, 0.35);
+    color: #ffffff;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  @media (max-width: 640px) {
+    .toc-list {
+      grid-template-columns: 1fr;
+    }
+    .utterance {
+      padding: 16px 18px;
+    }
+    .search-input {
+      width: 140px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="top-bar">
+    <div class="top-bar-inner">
+      <span class="doc-badge">Anything Goes · Transcript</span>
+      <div class="controls">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search text..." aria-label="Search transcript">
+        <button type="button" class="btn" id="fontDec" title="Decrease font size">A-</button>
+        <button type="button" class="btn" id="fontInc" title="Increase font size">A+</button>
+        <button type="button" class="btn" id="toggleAd" title="Dim/Highlight sponsor segments">Ad Dim</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="doc-header">
+      <h1>modern dating advice scares me</h1>
+      <p class="doc-subtitle">Full Verbatim Transcript · Dark Reading Mode · 13 Topic Chapters</p>
+    </header>
+
+    <section class="toc-card" aria-label="Table of Contents">
+      <div class="toc-header">Chapters</div>
+      <ul class="toc-list">
+        <li><a href="#section-0"><span class="toc-title">Intro: Single Era &amp; Modern Dating Advice</span><span class="toc-time">0s – 4m 7s</span></a></li><li><a href="#section-1"><span class="toc-title">1. Witchy Manifestation &amp; Law of Attraction</span><span class="toc-time">4m 52s – 10m 47s</span></a></li><li><a href="#section-2"><span class="toc-title">2. Waiting a Long Time Before Responding to Texts</span><span class="toc-time">11m 29s – 15m 6s</span></a></li><li><a href="#section-3"><span class="toc-title">3. Breadcrumbing</span><span class="toc-time">15m 47s – 18m 38s</span></a></li><li><a href="#section-4"><span class="toc-title">4. Never Let Them Know How Much You Like Them</span><span class="toc-time">19m 22s – 23m 29s</span></a></li><li><a href="#section-5"><span class="toc-title">5. Be the Best Sex They&#x27;ve Ever Had</span><span class="toc-time">24m 18s – 27m 57s</span></a></li><li><a href="#section-6"><span class="toc-title">6. &quot;Shrek&quot; (Dating Below Your Standards)</span><span class="toc-time">28m 37s – 32m 9s</span></a></li><li><a href="#section-7"><span class="toc-title">7. Date Them Till You Hate Them</span><span class="toc-time">32m 49s – 34m 14s</span></a></li><li><a href="#section-8"><span class="toc-title">8. Monkey Branching</span><span class="toc-time">35m 0s – 36m 30s</span></a></li><li><a href="#section-9"><span class="toc-title">9. &quot;Love Should Be Easy, and If It Isn&#x27;t, Leave&quot;</span><span class="toc-time">37m 13s – 39m 17s</span></a></li><li><a href="#section-10"><span class="toc-title">10. The Cheating Test</span><span class="toc-time">39m 58s – 41m 20s</span></a></li><li><a href="#section-11"><span class="toc-title">11. Looking Through Your Partner&#x27;s Phone</span><span class="toc-time">42m 5s – 44m 7s</span></a></li><li><a href="#section-12"><span class="toc-title">Outro: Happy Early Valentine&#x27;s Day</span><span class="toc-time">44m 31s – 45m 53s</span></a></li>
+      </ul>
+    </section>
+
+    
+    <section id="section-0" class="topic-section">
+      <div class="section-header">
+        <h2>Intro: Single Era &amp; Modern Dating Advice</h2>
+        <span class="section-time">0s – 4m 7s</span>
+      </div>
+      <div class="utterance-list">
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 0s</span>
+          </div>
+          <p class="transcript-text">As many of you probably already know because I&#x27;ve discussed it probably too many times on this podcast. I&#x27;m single, ah, I&#x27;m a single and I haven&#x27;t been single in a long time because I&#x27;ve been in back to back consecutive relationships. And so I&#x27;m reentering the world of dating with almost a fully formed prefrontal cortex. Okay? When I first started dating, I was 17 years old. I barely had a brain then. That thing barely worked. I don&#x27;t think I ever self-reflected, I don&#x27;t think I ever thought any deeper about romantic relationships than do I like this guy? Yes or no?</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 41s</span>
+          </div>
+          <p class="transcript-text">Does he like me? Yes or no? Okay, let&#x27;s date. Yay. Like when I started dating, I was a child. Now I am an adult who still feels like a child sometimes, but who is technically an adult. I feel like this time around being single, I&#x27;m committed to learning. You know what I mean? Like, I don&#x27;t know. In the past when I was single, I was just rushing into my next relationship. And I&#x27;ve really used this single era to do thinking and to learn about dating and romantic relationships and love.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 1m 23s</span>
+          </div>
+          <p class="transcript-text">And listen, I&#x27;m scared that I&#x27;m gonna get into a relationship sooner than we all expected. And everyone&#x27;s gonna be like, Emma, you said you were gonna be single for like a year and you were only single for like three months. Well, that is the danger of having a podcast that could happen, and we all need to be prepared for it. And I do give you permission to say, Emma, are you a hypocrite? I, I give you permission to somewhat question me, but I just want you to know that we have ideas about how we&#x27;re gonna do things, how we&#x27;re gonna handle things. And sometimes they turn out a little bit different &#x27;cause we can&#x27;t really predict what life will bring.</p>
+        </article>
+        
+        <article class="utterance sponsor" data-sponsor="true">
+          <div class="meta-bar">
+            <span class="timestamp">Ad (Volkswagen) · 2m 0s</span>
+          </div>
+          <p class="transcript-text">I briefly interrupt this episode to let you know that this episode is presented by Volkswagen. Don&#x27;t get me wrong, sometimes I love to be a passenger. Growing up, I loved sitting passenger seat in my dad&#x27;s old Volkswagen, wind in my hair listening to music. There was something magical and carefree about it. But once I got my driver&#x27;s license, I&#x27;ve loved being in the driver&#x27;s seat ever since. Not just in the car, but in my life as well. This is from me, from Volkswagen and all the other drivers out there. Do it. Grab the wheel, get in the driver&#x27;s seat of life. Visit vw.com to learn more. Now, back to the episode.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 2m 37s</span>
+          </div>
+          <p class="transcript-text">Anyway, that was sort of a, a weird defensive tangent I just went off on, but I went off on that tangent because I&#x27;ve been single for a handful of months now. And already in this time I feel like I&#x27;ve learned so much more than I could have expected about dating and romance and love from talking to my elders in my life, people who have more life experience and analyzing my past situations, recognizing patterns, and just thinking about everything that&#x27;s ever happened. And it&#x27;s been a beautiful experience and at times a painful one as well. But I will say now, more than ever, perhaps I&#x27;m not saying that as a fact, I don&#x27;t know for sure, but it feels like now more than ever, it&#x27;s really hard to find good information about dating.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 3m 25s</span>
+          </div>
+          <p class="transcript-text">Actually, I shouldn&#x27;t say it&#x27;s really hard to find because I actually think there are a lot of great resources to learn about dating and love and romance. Whether it&#x27;s the elders in your life or it&#x27;s books written by smart people. Like it&#x27;s definitely out there more So I should say now, more than ever, we&#x27;re being fed bad dating advice from people who don&#x27;t necessarily know what they&#x27;re talking about. You know? And by the way, I fall into the category of someone who doesn&#x27;t know what they&#x27;re talking about, right? I&#x27;m not a psychologist. I&#x27;m not a therapist. You all know and love to remind me that I didn&#x27;t go to college. Okay? I&#x27;m no genius. However, I try to do the right thing.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 4m 7s</span>
+          </div>
+          <p class="transcript-text">And that doesn&#x27;t always work out. I don&#x27;t always do the right thing. But I am a person who really cares about doing the right thing and doing things the right way. And when I say the right way, I mean like the way that is the most. I feel like the word right is complicated. So I&#x27;m trying to figure out what another word could be. I try to do things in the most soulful, morally good way possible. That is a huge priority for me, if not my number one priority. All of this is to say there&#x27;s a lot of really bad toxic, horrible dating advice out there. Not only is there a lot of it, it&#x27;s popular and it freaks me out.</p>
+        </article>
+        
+      </div>
+    </section>
+    
+    <section id="section-1" class="topic-section">
+      <div class="section-header">
+        <h2>1. Witchy Manifestation &amp; Law of Attraction</h2>
+        <span class="section-time">4m 52s – 10m 47s</span>
+      </div>
+      <div class="utterance-list">
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 4m 52s</span>
+          </div>
+          <p class="transcript-text">It freaks me out. And so today I wanted to talk about it. I wanted to go through all of the toxic dating advice that I&#x27;ve personally found on the internet and discuss my thoughts on it. Now again, I&#x27;m not a professional. I don&#x27;t really know what I&#x27;m talking about. So I thought today, for the sake of entertainment and fun, more than anything, we could go through some of the toxic dating advice that I&#x27;ve found online that&#x27;s apparently viral in TikTok and we could discuss it together. You have to take everything I say with a grain of salt. I, I don&#x27;t know what I&#x27;m talking about, but it&#x27;s Valentine&#x27;s Day in two days. I&#x27;m wearing pink right now. Let&#x27;s dig into this. Let&#x27;s have fun with it. Okay? The first thing I saw on the internet was sort of this genre of dating content that borders on being sort of like witchcraft.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 5m 40s</span>
+          </div>
+          <p class="transcript-text">Like it&#x27;s not, it&#x27;s not witchcraft, but it kind of has like witchy energy, but it more sort of looks like manifestation in like law of attraction vibes. But it has witchy undertones. Not that witchy undertones are bad, just kind of like magic undertones things like, for example, reciting affirmations related to the person you wanna attract. Like saying, Roger&#x27;s obsessed with me. Roger wants to be with me. Roger is a fictional character. Roger loves my body. Roger is going to text me tomorrow. Roger reciting affirmations about what you want to happen.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 6m 20s</span>
+          </div>
+          <p class="transcript-text">Another example of this would be, I saw a video about writing a letter from the perspective of the lover that you want to have. Like if there&#x27;s a person that you have a crush on or an ex that you want back writing a letter from their perspective and making it a love letter for yourself. And then there was sort of a ritual of like folding it up and putting it under your pillow. And then in, in theory, they&#x27;re supposed to text you if you do that. Now, this is tricky because I do think that there is value in sort of painting the picture of what you want your life to look like and speaking it into existence in a way.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 7m 2s</span>
+          </div>
+          <p class="transcript-text">Like, I will be fulfilled by my career one day. I will find a partner that loves me as much As I love them and we will have a beautiful future together and we will grow together. Like I think speaking things into existence that are sort of open-ended in a way can be really sort of inspiring to have goals and aspirations and to speak about them like they are gonna come true. As long as the things that are being spoken about are open-ended enough that life can unfold as it may. And there aren&#x27;t too many expectations about how it&#x27;s exactly going to look. It&#x27;s one thing to say, I will be fulfilled in my career one day.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 7m 43s</span>
+          </div>
+          <p class="transcript-text">It&#x27;s another thing to say, I will be fulfilled in this exact career at this exact location in this exact city. And my boss will be exactly like this and I will be, and my working hours will be exactly this. And in like, and this might be a controversial take because there are certain people who really believe in manifesting to this extent, like manifesting the exact things. But see, I kind of hesitate to do that because I feel like when you do that, you are preventing life from unfolding in ways that you couldn&#x27;t have even imagined. &#x27;cause you&#x27;re striving for a very specific reality.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 8m 23s</span>
+          </div>
+          <p class="transcript-text">And there might be another reality that you don&#x27;t even know about yet that you can&#x27;t even comprehend yet. That could be even better, that could unfold even more naturally without force in a way if you just let it happen to you. But if you have such specific goals, you might miss that opportunity. Although now we&#x27;re going down a rabbit hole. But I also think that too, if you perhaps were all destined to learn lessons as we&#x27;re, as we&#x27;re meant to learn them. And so if it&#x27;s part of your journey to manifest a very specific outcome and then get disappointed, that might then lead you to what you needed to discover. You know, who knows, right? But I just, I think manifesting something, someone very specific sets you up for disappointment.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 9m 10s</span>
+          </div>
+          <p class="transcript-text">I fear perhaps the way that I would choose to manifest somebody would be instead of manifesting a specific person, instead of hoping that they text me, instead I would manifest in general finding a reciprocal love in partnership that inspires growth, that allows your life to unfold in the way it&#x27;s supposed to. Because the person that you&#x27;re manifesting might not even be good for you. You know what I&#x27;m saying? And so if you&#x27;re manifesting someone &#x27;cause you&#x27;re in love with them, you might be manifesting somebody bad for you. Whereas if you manifest in general a healthy, happy relationship and you don&#x27;t have super specific expectations about what that outcome looks like, I think you&#x27;ll have a much easier time letting that into your life and allowing your life just to unfold.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 10m 3s</span>
+          </div>
+          <p class="transcript-text">But the thing is like I understand the temptation to like manifest a specific person and manifest a very specific outcome because I myself am a control freak, okay? I am a control freak. I like knowing exactly what things are going to be like and I&#x27;m the type of person that will get set on someone and say, this is my person. And that is the end of it. I&#x27;ve even been tempted to write like do shit like, you know, write a letter from the perspective of the person who I want to love me back and put it under, under my pillow and then they text me. But it&#x27;s like, you have to wonder, is that a person you want to be with, somebody that you have to like borderline do like a spell on to make them love you back?</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 10m 47s</span>
+          </div>
+          <p class="transcript-text">No, we want people to love us, especially somebody we&#x27;re gonna be with. We don&#x27;t wanna have to fight for that necessarily. We shouldn&#x27;t have to manifest to that extent. We should be able to communicate with them and say, Hey, I feel this way. How do you feel? Okay, you don&#x27;t feel the same way. Oh fuck, well that sucks bad. But that is just a sign to me that I need to move onward. And if this person comes back later, great. If not, it wasn&#x27;t meant to be. It&#x27;s such a hard thing to do. It sucks. It&#x27;s so painful and it&#x27;s so tempting to like just be like, well, I&#x27;m gonna manifest this one person who doesn&#x27;t want me to want me. You know? But I think that is going to just lead to further heartbreak.</p>
+        </article>
+        
+      </div>
+    </section>
+    
+    <section id="section-2" class="topic-section">
+      <div class="section-header">
+        <h2>2. Waiting a Long Time Before Responding to Texts</h2>
+        <span class="section-time">11m 29s – 15m 6s</span>
+      </div>
+      <div class="utterance-list">
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 11m 29s</span>
+          </div>
+          <p class="transcript-text">The sooner you can instead choose to manifest whatever the bigger picture is for you, the sooner you&#x27;ll be relieved from the pain. Like to me, it&#x27;s like doing these types of witchy things. I don&#x27;t, I don&#x27;t know, maybe I&#x27;m being offensive by calling it witchy. &#x27;cause it&#x27;s, it may be this type of manifestation style to me is just gonna probably lead you to another disappointment where now you&#x27;re feeling even more discouraged. Okay, moving on. Another piece of modern dating advice. Wait a long time before responding to texts, make them sweat and worry. It will make your response to the text so satisfying that they become sort of addicted to you because it creates uncertainty and intermittent reward, which activates the brain&#x27;s dopamine system.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 12m 16s</span>
+          </div>
+          <p class="transcript-text">Okay? No, I, I cannot, with games, I games like this to me are exhausting. If somebody waits a day or two to text me back and I&#x27;m on my phone and I see the text come in, you wanna know how long I&#x27;m waiting to respond to that text? Zero minutes. I&#x27;m responding immediately. There have been times in my life where I&#x27;ve played the game a little bit. I&#x27;ve waited, if they waited an hour, I&#x27;ve waited two hours. You know, it&#x27;s kind of common dating practice nowadays. Uhuh, I don&#x27;t care. I&#x27;m not playing hard to get, I, I&#x27;m not playing any fucking games because if I&#x27;m gonna be in a romantic situation, a romantic relationship, I do not want games.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 12m 59s</span>
+          </div>
+          <p class="transcript-text">So I don&#x27;t want to participate in any sort of psychological game because I want to show whoever I&#x27;m talking to out the gate that that&#x27;s not what we&#x27;re doing. You know what I&#x27;m saying? And honestly, I think it&#x27;s kind of a power move to be like, I&#x27;m confident enough in myself to respond to you immediately. I don&#x27;t need to psychologically torment you. I&#x27;m confident in what I bring to the table enough that I am just going to respond to you. When you text me, I&#x27;m gonna respond to you whenever I feel like it. And listen, sometimes you get a text and you&#x27;re like, Ugh, I&#x27;ll handle that later. Great. Sometimes you get a text and you&#x27;re like, oh, I wanna respond to that right now. Then you respond to it, right? Then it&#x27;s like if you start off on the wrong foot in a relationship playing games and doing this or that, that will continue into the relationship.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 13m 43s</span>
+          </div>
+          <p class="transcript-text">And I, I don&#x27;t want that type of relationship. You know? I want something comfortable, safe, warm. There&#x27;s something about waiting to respond to a text that feels cold. It feels, it doesn&#x27;t feel like love, you know? And I understand the courting phase is an important time when you&#x27;re feeling each other out and you&#x27;re, and you don&#x27;t wanna come off too strong. You don&#x27;t wanna come off too available. I get it. And yeah, like there&#x27;s definitely some value in like, if you receive a text waiting 10 minutes and thinking about your response sometimes too. Sure. But intentionally being like, I&#x27;m not gonna respond to two days &#x27;cause I wanna drive him nuts. That&#x27;s not, ugh, it&#x27;s cold energy.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 14m 24s</span>
+          </div>
+          <p class="transcript-text">It&#x27;s cold energy. And it&#x27;s also kind of inhumane, honestly. I mean, maybe that&#x27;s extreme, but like treating other people like psychological test experiments, like that&#x27;s not nice. I do believe that what we put out into the world is what we receive to an extent. I mean, I think it&#x27;s not that simple of an equation, but I think it&#x27;s like you don&#x27;t get away with that. That&#x27;s what my dad always tells me. He&#x27;s like, you will not get away with anything like you, if you do something wrong, you will pay a price. I mean, that&#x27;s the golden truth. Treat others how you&#x27;d like to be treated. Do you want to be ignored for two days and treated like a psychological experiment? No. I would be shocked if a healthy relationship ever came from games like that.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 15m 6s</span>
+          </div>
+          <p class="transcript-text">Maybe, maybe if those were ultimately shed after the courting phase. But like, I would rather just start off on the right foot. And I do think that in order to avoid games like this, I do think you have to be secure in yourself to a point. If I don&#x27;t feel good about myself, then I feel like the only way that someone&#x27;s gonna like me is if I play games. If I fuck with their head, I think it should be a clear sign. If you&#x27;re waiting to respond to a text that you don&#x27;t think highly enough of yourself, you&#x27;re, you&#x27;re better than this, you&#x27;re great. What do you bring to the, to the table? I bet you bring more than you give yourself credit for. And if you feel like you don&#x27;t bring anything to the table, then that becomes your next assignment.</p>
+        </article>
+        
+      </div>
+    </section>
+    
+    <section id="section-3" class="topic-section">
+      <div class="section-header">
+        <h2>3. Breadcrumbing</h2>
+        <span class="section-time">15m 47s – 18m 38s</span>
+      </div>
+      <div class="utterance-list">
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 15m 47s</span>
+          </div>
+          <p class="transcript-text">What would make you feel like you bring something to the table in a relationship? You know what I mean? Listen, I have confidence issues all the time, but I, I, I think I do have a security in myself enough to a point where it&#x27;s like, okay, you know what? I do have my more surface level sort of confidence issues. But deep down to my core, I do know I&#x27;m a good person and I know I&#x27;m a good partner. I&#x27;m not a perfect person. I&#x27;m not a perfect partner, but like, I think I&#x27;m a good girlfriend. That gives me the confidence to be like, you know what? I&#x27;m not gonna play any games. I&#x27;m just gonna respond immediately. No worries. Okay, next, next piece of modern dating advice. This is called bread crumbing. It&#x27;s kind of like waiting two hours to respond to a text, waiting two days to respond to a text.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 16m 30s</span>
+          </div>
+          <p class="transcript-text">But on a broader scale, bread crumbing is avoiding commitment, refusing a label, being like, oh no, like, you know, we don&#x27;t need, like, we&#x27;re not ready for that yet. Or, oh, I just, I&#x27;m not in a place in my life for that right now. Like, it&#x27;s just not quite right. It&#x27;s avoiding commitment and sending mixed signals. So saying like, oh, I&#x27;m not, I&#x27;m not able to commit right now. But then like, being super flirty with you, giving you a lot of compliments, maybe even like having sex with you, but then being like, oh, but I can&#x27;t commit. And also giving attention that&#x27;s flirty, romantic, whatever. And then kind of disappearing for a while and then coming back and doing the same thing again and then disappearing, being super inconsistent across the board.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 17m 12s</span>
+          </div>
+          <p class="transcript-text">Nothing adds up, nothing makes sense. This is called bread crumbing and I guess it&#x27;s called bread crumbing because this kind of behavior causes the other person to question how they really feel. And they&#x27;ll start to doubt themselves and crave the breadcrumbs of affection and approval more. It&#x27;s, it, it also activates the dopamine system. It&#x27;s like when something&#x27;s inconsistent, when you receive it, it feels so much better than when you have a steady source of it. Again, I, I think I hold a similar sort of feeling about this that I do about waiting to text. It&#x27;s like, this is very effective. And I know that because I&#x27;ve been bread crumbed many times in my life.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 17m 52s</span>
+          </div>
+          <p class="transcript-text">I&#x27;ve never bread crumbed, like I&#x27;ve never been the one to do this to somebody. But it has absolutely happened to me. And I know the feeling it drives you nuts, nuts. And when they give, when they give you what you&#x27;ve been craving, it&#x27;s like euphoric. Okay? But It is kind of unethical. It&#x27;s unethical. It will make the person think that they&#x27;re so in love with you that they couldn&#x27;t live without you because there&#x27;s a a psychological thing happening that&#x27;s kind of addictive in a way that a healthy relationship isn&#x27;t. &#x27;cause a healthy relationship is steady and it&#x27;s constant. And it might be tumultuous at times because of course you have two people together working together that&#x27;s always gonna, you&#x27;re gonna hit your rough patches.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 18m 38s</span>
+          </div>
+          <p class="transcript-text">That is inevitable. But It is constant. Even in the rough patches in healthy relationship, you trust that they&#x27;re there. You know, their behavior on a daily basis proves to you that they show up for you. They choose you every day. They love you. The bread crumbing will drive the other person nuts to the point where they are in a state of delusion. It&#x27;s just, it&#x27;s so bad. Who wants to be in a relationship where these types of games are going on? Where the relationship is relying on psychological tricks, really? Who wants to be in a relationship that&#x27;s rooted in like evil psychology that is so sad and it won&#x27;t last.</p>
+        </article>
+        
+      </div>
+    </section>
+    
+    <section id="section-4" class="topic-section">
+      <div class="section-header">
+        <h2>4. Never Let Them Know How Much You Like Them</h2>
+        <span class="section-time">19m 22s – 23m 29s</span>
+      </div>
+      <div class="utterance-list">
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 19m 22s</span>
+          </div>
+          <p class="transcript-text">If you&#x27;re the one doing the bread crumbing, you&#x27;re gonna end up really fucking with this person&#x27;s wellbeing and they will ultimately probably leave you eventually or you&#x27;ll leave them and it&#x27;ll, and everybody will be worse off. It&#x27;s just bad. It&#x27;s just bad news. Next piece of modern dating advice. Never let them know how much you like them. Remain mysterious while dating and even into the relationship. It makes them more obsessed with you and keeps you safe from vulnerability and rejection. Ooh, no, I mean, listen, I get, I get the temptation because I have always been afraid of rejection and I&#x27;ve always done anything I can to avoid it.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 20m 3s</span>
+          </div>
+          <p class="transcript-text">That goes for all types of relationships. Platonic and romantic. You know, I&#x27;ve never been the type to initiate hanging out with friends. I&#x27;ve always been too scared of being rejected. What if they&#x27;re busy? What if you know they don&#x27;t like me anymore? And me asking them to hang out is annoying to them in romantic relationships in the past, I&#x27;ve never been the one to make the first move. I&#x27;ve avoided initiating vulnerable conversations I won&#x27;t show romantic interest in until they show me romantic interest. I won&#x27;t say I love you until they say I love you. And in certain relationships, you know, those tendencies have relaxed more so in like more recent ones in my life, like when I was younger, ugh. I mean no, like, it was really hard for me.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 20m 45s</span>
+          </div>
+          <p class="transcript-text">As I&#x27;ve gotten older, it&#x27;s gotten easier and easier. And now I think I&#x27;m at a place where something clicked in me for some reason. Now I&#x27;m not afraid anymore. I think I&#x27;m not afraid anymore because I think I&#x27;m not willing to miss out on any sort of, well, two things. I think number one, I don&#x27;t wanna miss out on any opportunities in my life because I&#x27;m scared. To me that is a shame if like, what do you have to lose by being vulnerable with somebody? Like, okay, worst case scenario, they don&#x27;t feel the same with you towards you. Okay, well at least you put it all out on the table if they&#x27;re not into it. You can sleep at night knowing you did everything you could. What if I don&#x27;t express my feelings to somebody and then they move on because they think I&#x27;m not interested?</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 21m 28s</span>
+          </div>
+          <p class="transcript-text">You know what I mean? Like the, the risk of that to me has grown to outweigh the discomfort that comes with being rejected. And so now I&#x27;m not afraid to tell people how I feel because the other thing is, it&#x27;s not fun to have a secret. I hate the feeling of having a secret. I hate holding onto that. It prevents me from doing other things in my life that are enjoyable. It makes me too introspective. It makes me, it makes me obsessive about the secret. Like I just can&#x27;t handle it. So I have, I have to get it off my chest, you know, once it&#x27;s once in my gut, I know it&#x27;s ready to be said out loud. I say it out loud and I risk being rejected. And again, what&#x27;s the worst thing that could happen?</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 22m 9s</span>
+          </div>
+          <p class="transcript-text">I get rejected. Okay, then what? Well, it&#x27;s this, the outcome is no different. Whether you say it out loud or they just stop responding to you, you&#x27;re getting rejected either way. So you might as well say it so that you don&#x27;t regret not saying it. And then there It is. But especially in relationships. Wait, what? Being mysterious in a relationship I think is not the right approach. I think there is something to be said for not overexposing yourself to your partner. Like you don&#x27;t wanna spend too much time together. You don&#x27;t wanna know too much about each other. You wanna do stuff separately. You wanna have separate lives still. And that&#x27;s very hard to do. &#x27;cause it can be very tempting to hang out with your partner if, especially if they&#x27;re like your best friend and they should be. It&#x27;s like, why don&#x27;t we hang out every day?</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 22m 49s</span>
+          </div>
+          <p class="transcript-text">Well, if you do that, you&#x27;ll learn why you shouldn&#x27;t do that. I&#x27;ve made that mistake before because you get kind of sick of each other. You get overexposed and it kind of dulls the romance. There is romance in a bit of mystery, but the mystery shouldn&#x27;t come from intentional hiding of one&#x27;s feelings. I don&#x27;t think it should come from having separate lives, having separate friend groups, having separate hobbies perhaps, and coming together at the end of the day most days. And being able to share those experiences and stuff like that and, and not being overexposed to one another. You know, that&#x27;s where the myster, the mystery should come from. Not from withholding emotion and feelings. I don&#x27;t like that.</p>
+        </article>
+        
+        <article class="utterance sponsor" data-sponsor="true">
+          <div class="meta-bar">
+            <span class="timestamp">Ad (eBay) · 23m 29s</span>
+          </div>
+          <p class="transcript-text">Moving on this episode is brought to you by eBay. We all have that one piece. You know, the one, the thing that&#x27;s so you, you&#x27;ve basically become known for. And if you don&#x27;t have yours yet, you&#x27;ll find it on eBay. Let me put you on people. eBay is where you&#x27;ll find those one of a kind can&#x27;t stop researching, stay up dreaming about pieces again and again, I&#x27;m talking about that off the runway. Red leather bomber that you&#x27;ve had your eye on the trendy top with the cowboy on it or that sleek fleece from the 2017 colorway. All of these fines are on eBay. They even offer millions of main character pieces backed by authenticity guarantee. eBay&#x27;s the place for pre loved in vintage fashion, eBay, things people love. Now back to the episode,</p>
+        </article>
+        
+      </div>
+    </section>
+    
+    <section id="section-5" class="topic-section">
+      <div class="section-header">
+        <h2>5. Be the Best Sex They&#x27;ve Ever Had</h2>
+        <span class="section-time">24m 18s – 27m 57s</span>
+      </div>
+      <div class="utterance-list">
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 24m 18s</span>
+          </div>
+          <p class="transcript-text">the next piece of modern dating advice be the best sex they&#x27;ve ever had. The idea is if you&#x27;re the best sex that they&#x27;ve ever had, then you&#x27;re impossible to reject and you&#x27;ll be irreplaceable at the end of the day. We love sex, not everyone, but most people. Sex really controls us. Yeah, I have a lot of feelings about this. Number one, how, how are you supposed to be the best sex someone has ever had? How is that even accomplished? How do you even know? What are you even supposed to do? Like what does that even look like? I imagine what this would mean is like go full performance on it.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 24m 59s</span>
+          </div>
+          <p class="transcript-text">You know what I mean? Like a show. That&#x27;s what I imagine, You know, like doing the most, watching, you know, certain types of videos, taking notes and being like, I&#x27;m gonna do exactly this. I&#x27;m gonna make it like a movie. And listen, if that&#x27;s like a desire that you have that anyone has, like it&#x27;s not inherently wrong to do that. But I do think if it&#x27;s coming from an inauthentic place, from a place of insecurity, being like, I don&#x27;t feel like this person is gonna choose me unless I find a way to be irreplaceable to them. And the only way I can think of is by giving them the best sex of their life. To me that will ruin the sex.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 25m 42s</span>
+          </div>
+          <p class="transcript-text">And listen, I&#x27;m no sex genius. In fact, I probably need like, I don&#x27;t know. &#x27;cause I&#x27;ve struggled with the vulnerability of sex for a long time. I think I&#x27;m turning a corner. But it&#x27;s been very challenging for me because to me there&#x27;s nothing more vulnerable than sex. And so the idea of being rejected in some way during something like that, like I can&#x27;t handle it. It actually makes me spiral. And I actually know where this stems from. An experience in high school where I was making out with a guy and he stepped back, looked at me and walked away like kind of disgusted at me &#x27;cause I wasn&#x27;t a good kisser apparently. Yeah, that traumatized me. And so ever since then it&#x27;s been very hard for me because I&#x27;m scared of me having sex and then somebody standing up and looking at me disgustedly and walking away like that&#x27;s how my brain works because of that one experience.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 26m 29s</span>
+          </div>
+          <p class="transcript-text">It was so traumatic. I don&#x27;t know why. Well I do know why. &#x27;cause that&#x27;s a traumatic event. I think anybody would not react well to that. But the little that I know about sex is that It is best when It is almost like just flowing out of you. At least for me in my experience. And again, I imagine it&#x27;s very different for everybody, but in my experience, I think the beauty of it, the reason why it&#x27;s such a beautiful thing is because it has the potential to completely, like almost in a drug-like way, take you out of reality for a second. And you&#x27;re in almost a flow state. Like you don&#x27;t even, you&#x27;re transported somewhere else. You can just escape into it and let it flow out of you.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 27m 13s</span>
+          </div>
+          <p class="transcript-text">I think It is, its best when it&#x27;s just flowing out of you. And I think most things in life are like this. Like creativity is like this, you know, forcing creativity is challenging. A lot of times the best creative output is an output that just flowed out of you because it needed to. Because you had something you needed to say through art because you were in a rough place and you needed to make art to help soothe you because you&#x27;re feeling really calm and you just feel drawn to making art. You know, whatever it may be. Like, I think the best things just flow out of you. And I think art and sex in this way are very similar. It&#x27;s best when it just flows out of you. And So I think the idea of going into sex with somebody being like, I&#x27;m gonna make this the best sex slave I&#x27;ve ever had.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 27m 57s</span>
+          </div>
+          <p class="transcript-text">I&#x27;m gonna put on a show, I&#x27;m gonna do the whole, they&#x27;re not even gonna know what hit them. It&#x27;s gonna be, it&#x27;s gonna be really amazing. They&#x27;re gonna think that they&#x27;re in like in a special kind of movie with me. If that is not coming from an authentic place, if that&#x27;s not just flowing out of you because that&#x27;s something that you know you enjoy doing, I don&#x27;t think it will work. I think the best sex somebody&#x27;s ever gonna have is with somebody that they have genuine chemistry with, which is kind of unexplainable. Like who knows where that comes from. Both people are just letting it flow out of them. And genuine love is present.</p>
+        </article>
+        
+      </div>
+    </section>
+    
+    <section id="section-6" class="topic-section">
+      <div class="section-header">
+        <h2>6. &quot;Shrek&quot; (Dating Below Your Standards)</h2>
+        <span class="section-time">28m 37s – 32m 9s</span>
+      </div>
+      <div class="utterance-list">
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 28m 37s</span>
+          </div>
+          <p class="transcript-text">But I will say, well, but even then love is present. I was gonna say having sex with an ex. Wow, that&#x27;s, that&#x27;s good. And technically you&#x27;re not together, but you probably still love each other. And that&#x27;s why it&#x27;s so good because you love each other so much and it&#x27;s not, but you can&#x27;t have, you can&#x27;t have each other. But unfortunately, yeah. Well anyway, so moving on. Next piece of modern dating advice. This is called Shrek. It&#x27;s a concept called Shrek named after Shrek, the animated ogre in the animated film. Shrek, you may be familiar with him. He&#x27;s a green monster.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 29m 18s</span>
+          </div>
+          <p class="transcript-text">The concept of Shrek is to date somebody you consider below your standards, somebody who maybe would be perceived as sort of like a Shrek, which is so, so fucked up anyway. It&#x27;s dating somebody you consider below your standards because you&#x27;re out of this person&#x27;s league, you&#x27;ll automatically have the upper hand in the relationship and be unlikely to get hurt. See, this one doesn&#x27;t make any sense to me at all. Because in order for me to be attracted to somebody, I have to admire them in some way. Now it might be a delusional admiration based on some sort of thing that I made up in my head about them that&#x27;s not even real. But in some way, in one way or another, I need to admire them.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 29m 60s</span>
+          </div>
+          <p class="transcript-text">And I definitely don&#x27;t admire anyone who I perceive to be below my standards. So like I don&#x27;t even know how you mentally show up for somebody who&#x27;s below your standards in your opinion. Like, I don&#x27;t even know how to comment on this &#x27;cause I just couldn&#x27;t even do it. Because when, if I perceive somebody to be below my standards, I mean whatever that means. Not to dehumanize anybody, but like there&#x27;s definitely, there&#x27;s like, listen, if we all were attracted to everyone, then dating wouldn&#x27;t exist. Like what would it even be? It just wouldn&#x27;t exist. You know? Everybody has criteria of sorts and everybody&#x27;s criteria is very different. I don&#x27;t even think I could sit through a date knowing that somebody was not up to my standard.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 30m 43s</span>
+          </div>
+          <p class="transcript-text">So I just don&#x27;t understand this. And I think it&#x27;s not a great idea because I think it&#x27;s, well, it&#x27;s kind of like everything about It is wrong. It&#x27;s like it&#x27;s bizarre. &#x27;cause On one hand you&#x27;re like kind of using somebody, you&#x27;re also like judging them. Which I mean I guess you kind of have to do when you&#x27;re dating, you do kind of have to judge. You&#x27;re like judging them, but then you&#x27;re also choosing them. But you&#x27;re like choosing them based on the wrong reason. Now they might get really excited &#x27;cause they&#x27;re like, whoa, like this is a person who maybe I never thought I&#x27;d I&#x27;d date. But then like that&#x27;s a weird dynamic that to me feels icky. Like now there&#x27;s, oh God, everything about it&#x27;s toxic. The more I describe it, the more I get kind of repulsed by it. I really don&#x27;t like this idea.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 31m 24s</span>
+          </div>
+          <p class="transcript-text">But I&#x27;m not repulsed because oh, somebody who is great is dating somebody who&#x27;s less great. Ew, I&#x27;m grossed out that like there&#x27;s somebody being perceived as less great. Like that&#x27;s a bad way of looking at human beings. Somebody might not be right for you, they might not reach your criteria. But seeing them as being below standard, being less than you and dating them because of that and being like, well I can control them and do whatever I want because they&#x27;re less than me. It&#x27;s like, ooh, that&#x27;s not good. That&#x27;s not how it works. That&#x27;s not how human, that&#x27;s not how we should look at other human beings. Other human beings might not match our criteria, but criteria, I wouldn&#x27;t say criteria in standards has to do with someone&#x27;s value.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 32m 9s</span>
+          </div>
+          <p class="transcript-text">It&#x27;s more about specific traits that somebody wants. You know, like some people might like outgoing people, some people might like shy people, some people might like sporty people, some people might like artsy people like we all just are different and have different things we&#x27;re attracted to, but neither are better or worse. But this sort of insinuates that, no, I&#x27;m choosing somebody who is below me. Ugh. If that&#x27;s how you&#x27;re looking at other people, I don&#x27;t know. I mean listen, It is kind of one of those things where it&#x27;s like, it&#x27;s kind of an unfortunate reality that we do tend to categorize ourselves into like what value we seem to bring. And we do compare one another. I don&#x27;t know, but this just is gross to me. So let&#x27;s just move on.</p>
+        </article>
+        
+      </div>
+    </section>
+    
+    <section id="section-7" class="topic-section">
+      <div class="section-header">
+        <h2>7. Date Them Till You Hate Them</h2>
+        <span class="section-time">32m 49s – 34m 14s</span>
+      </div>
+      <div class="utterance-list">
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 32m 49s</span>
+          </div>
+          <p class="transcript-text">&#x27;cause I don&#x27;t, I don&#x27;t really understand it and it just doesn&#x27;t, it seems not nice so and bad. Like I don&#x27;t think we should be looking at people like this. Okay, next piece of modern dating advice. Date them till you hate them. The concept is you should stay in a relationship long enough to build resentment. So breaking up feels easier. Listen, I get the temptation to do this. I do. And I&#x27;ve done this, I have done this. It&#x27;s very hard for me to end relationships because I&#x27;m a fighter. I&#x27;m a fighter and I, I will push until the very end and I&#x27;m not doing it to try to ease the breakup. I&#x27;m doing it because I want to leave no stones left unturned.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 33m 30s</span>
+          </div>
+          <p class="transcript-text">I wanna make sure I did everything I possibly could to try to resolve the issues and try to give it a a fair chance and see if there&#x27;s growth opportunities in the challenges. But eventually the issues prove themselves to be sort of unsolvable, at least for the time being. And then it&#x27;s time to do a split. But I tend to push it to the very last minute. I don&#x27;t think there&#x27;s anything wrong with trying until it absolutely will not work anymore. And that&#x27;s been proven to the both of you. But to intentionally do that because you want it to hurt less like that, that seems like a waste of time. Like if you already know that you&#x27;re done, they already know that they&#x27;re done and you&#x27;re just kind of hanging out growing resentment until it&#x27;s absolutely unbearable.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 34m 14s</span>
+          </div>
+          <p class="transcript-text">I would actually argue that you&#x27;re delaying the healing process. Like every day that you&#x27;re together is one more day that you&#x27;re gonna have to practice being alone after that. Like you know what I&#x27;m saying? Like the sooner you&#x27;re alone, the sooner that you recalibrate your brain post breakup. &#x27;cause that&#x27;s kind of a thing that happens. It&#x27;s like your brain kind of goes through this like weird phase of like you&#x27;re anxious and you&#x27;re sad and you&#x27;re feeling pain and you&#x27;re grieving it and all this stuff and it&#x27;s really overwhelming. The sooner that you rip the bandaid off and go through that period, the sooner you&#x27;ll start rebuilding your life. Waiting around and building resentment doesn&#x27;t really, I don, I would argue, I don&#x27;t think it erases that period of time where you&#x27;re gonna be feeling like shit.</p>
+        </article>
+        
+      </div>
+    </section>
+    
+    <section id="section-8" class="topic-section">
+      <div class="section-header">
+        <h2>8. Monkey Branching</h2>
+        <span class="section-time">35m 0s – 36m 30s</span>
+      </div>
+      <div class="utterance-list">
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 35m 0s</span>
+          </div>
+          <p class="transcript-text">Like you&#x27;re still gonna feel like shit. It might be a little bit more sad in the moment, but at least you guys can leave it still respecting one another. If you take it to a point where you hate each other, that might be easier in some ways, but also harder in others. &#x27;cause hating people, hating people doesn&#x27;t feel good. I mean listen, this is a dangerous thing to say or not dangerous, but it&#x27;s like tricky. But it&#x27;s like who knows? If you leave it in a kind way, you could find each other five years down the line, who knows? You could maybe become friends five years down the line. Who knows? Like I just think it&#x27;s always better to like leave things in a good place. Okay, next. The concept of monkey branching. Okay, this is a genius term for this monkey branching is before breaking up with your partner, finding your next love interest, having someone lined up this way, it&#x27;ll be painless.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 35m 47s</span>
+          </div>
+          <p class="transcript-text">Now, wouldn&#x27;t we all love to do this? I&#x27;ve never done this. However, I&#x27;ve almost done it in a way because I&#x27;ve always been somebody who&#x27;s moved on to my next relationship somewhat quickly after my last one. I&#x27;ve never once had somebody lined up, but I have met people shortly after breaking up with one person. Now let me tell you what happens. At least in my experience, you&#x27;re gonna sabotage your next relationship because having no time to recalibrate in between could make you miss your ex more, make you obsess over your ex more. &#x27;cause you didn&#x27;t have any time to center in between and find yourself and gather yourself before getting into the next thing. You didn&#x27;t have any time to grieve, to lay in bed at night and remember the good moments.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 36m 30s</span>
+          </div>
+          <p class="transcript-text">You didn&#x27;t have any time to do that. And now you&#x27;re in another relationship. And doing that is weird and it&#x27;s inappropriate. So it&#x27;s something that you have to suppress in yourself. And you know what? That suppression is gonna cause obsession. Obsession about the ex. It&#x27;ll backfire. I think it will backfire. I mean listen, it&#x27;s, it&#x27;s such an ideal. Oh my god, it sounds amazing to have someone else lined up. Oh what a dream. I would love that. My God, it sounds great, but no, I don&#x27;t think it works like that. You won&#x27;t get to process and until then you break up with that partner that you monkey branch to in not until then will you be able to process that other X. And then now you have two&#x27;s to process. Listen, don&#x27;t do that. But the name monkey ranching or the term monkey branching is so funny.</p>
+        </article>
+        
+      </div>
+    </section>
+    
+    <section id="section-9" class="topic-section">
+      <div class="section-header">
+        <h2>9. &quot;Love Should Be Easy, and If It Isn&#x27;t, Leave&quot;</h2>
+        <span class="section-time">37m 13s – 39m 17s</span>
+      </div>
+      <div class="utterance-list">
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 37m 13s</span>
+          </div>
+          <p class="transcript-text">Like swinging from one vine to the next and as you&#x27;re swinging from one vine to the next, you have to hold onto the next one and you&#x27;re holding the last one and then you let go. It&#x27;s so genius. Whoever came up with that name obsessed, that&#x27;s like a genius. Genius vibe. Next piece of dating advice, modern dating advice. To be specific, love should be easy. And if it isn&#x27;t leave, this is at least in my opinion, unrealistic and also pointless. The whole point, I feel like I&#x27;ve said this so many times on this podcast that I&#x27;ll keep it nice and snappy, okay? In my opinion, relationships are the most deep, fulfilling, rich, beautiful when they inspire growth.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 37m 54s</span>
+          </div>
+          <p class="transcript-text">When both members of the relationship are pushing one another to grow. And how does that push happen? Through a little bit of conflict, through a little bit of tension, through a little bit of challenge. Now I&#x27;m not saying like scream fighting, you know like no, I&#x27;m talking about challenging one another. I&#x27;m talking about disagreeing sometimes I&#x27;m talking about confronting one another when they&#x27;ve been an asshole. Like not even necessarily an asshole to the point where it&#x27;s like, ooh, that&#x27;s too much of an asshole. We&#x27;re all assholes sometimes, you know, we can all be a little snappy. Sometimes that push and pull, that kind of dynamic pushes both people to grow. Because in order to stay together, you gotta grow through it, grow through it, you gotta grow through it. What is the point of relationship that&#x27;s easy?</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 38m 35s</span>
+          </div>
+          <p class="transcript-text">Like nothing. They always say, You know, nothing good is easy or something. I don&#x27;t know that that sounds, that sounds wrong, but you get the idea. But see, it&#x27;s tricky because also like love shouldn&#x27;t always be challenging though either. You know, majority of the time should be fun, should be enjoyable. And if it&#x27;s not, then there is an issue. It&#x27;s a balance. And I don&#x27;t know if there is any, at least in my experience, like I don&#x27;t know exactly the percentage. Like well 70% of the time it should be fun and 30% of the time you should be challenging one another. You know, like, I don&#x27;t know, I just don&#x27;t think it&#x27;s realistic for love to feel easy all the time. You know, that assumes that no one&#x27;s gonna go through a hard time in the relationship, that no one&#x27;s gonna have a grumpy week.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 39m 17s</span>
+          </div>
+          <p class="transcript-text">No one&#x27;s going to question the relationship sometimes. Like these are all normal things that if you can grow through together will make you stronger together. I think you know, love should feel easy. It is just, yeah, it feels a little bit unrealistic if you&#x27;re in a relationship where nothing ever comes up and it seems too good to be true. I would argue it probably is. &#x27;cause I&#x27;ve had that happen. I had a relationship where I never fought once. And you wanna know why we never fought? &#x27;cause we didn&#x27;t even know each other. Ooh, that&#x27;s not good. You know, we didn&#x27;t fight &#x27;cause we didn&#x27;t know anything about each other. We didn&#x27;t talk about stuff enough. We didn&#x27;t like get into shit. We didn&#x27;t cry in front of each other. We didn&#x27;t. We didn&#x27;t express our stresses, our anxieties to each other. We didn&#x27;t open up about anything. We were just surface level the whole time.</p>
+        </article>
+        
+      </div>
+    </section>
+    
+    <section id="section-10" class="topic-section">
+      <div class="section-header">
+        <h2>10. The Cheating Test</h2>
+        <span class="section-time">39m 58s – 41m 20s</span>
+      </div>
+      <div class="utterance-list">
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 39m 58s</span>
+          </div>
+          <p class="transcript-text">And it was not nearly deep enough to be satisfying. But we didn&#x27;t fight or butt heads or ever have any issues. But we still broke up and I still to this day don&#x27;t even know really why we broke up. &#x27;cause it&#x27;s like, &#x27;cause we never talked. So anyway, okay, next. Next piece of modern dating advice. The cheating test. This concept is so fucked up. Message your significant other from a fake account with like a hot profile picture or whatever. If see if they were respond and cheat on you. If you need to do this with your partner, why don&#x27;t you trust them? Get to the bottom of that. That is what you need to get to the bottom of. And if you know that they&#x27;re a cheater and it&#x27;s driving you nuts &#x27;cause you&#x27;re like, oh I forgave them &#x27;cause they cheated on me once.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 40m 40s</span>
+          </div>
+          <p class="transcript-text">I&#x27;m scared that they&#x27;re gonna do it again. I believe it&#x27;s maybe they&#x27;re just not right for you. You know what I mean? If you have to go to this extent to like ease something in your mind, there is a big issue. This should be beep, beep, beep, something&#x27;s going wrong. I need to figure out what is going wrong. Whether it&#x27;s you have trust issues from a past relationship or you don&#x27;t trust your partner for some reason because they do suss things. Or you maybe are super anxiously attached and you need like reassurance or something. I don&#x27;t know, listen. But you gotta dig into it. Listen, I get it in love. We can sometimes get into a weird state where we start doing stuff that is a little bit obsessive stuff that we wouldn&#x27;t normally do.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 41m 20s</span>
+          </div>
+          <p class="transcript-text">Stuff that is honestly outta character because love is like a drug and it kind of puts you in a weird place. And so you might start doing weird things and it can be easy to justify in the moment. But in my opinion, if you are participating in the cheating test, you need a reality check. And that&#x27;s not an insult. That&#x27;s just like, hold on a minute, what&#x27;s going on here? You&#x27;re all wrapped up in this. So much so that you&#x27;re doing something a little bit weird. Zoom out, go for a walk outside, take a deep breath. Why are you doing that? Open up the journal, crack it open and start writing shit down. Why are you doing that? And see what you discover. But let me tell you, there is a solution to whatever your issue is with your partner that is much more reasonable and much more respectable than what you&#x27;re doing.</p>
+        </article>
+        
+      </div>
+    </section>
+    
+    <section id="section-11" class="topic-section">
+      <div class="section-header">
+        <h2>11. Looking Through Your Partner&#x27;s Phone</h2>
+        <span class="section-time">42m 5s – 44m 7s</span>
+      </div>
+      <div class="utterance-list">
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 42m 5s</span>
+          </div>
+          <p class="transcript-text">Not to insult you, &#x27;cause I get why you&#x27;re doing it. &#x27;cause it&#x27;s tempting sometimes if you have suspicions, if you feel insecure but you love your partner so much, you&#x27;re like, ugh, I just need to test them and make sure No you don&#x27;t. You need to talk to a therapist, you need to break up with them. You don&#x27;t need to make a fake account. I mean, I don&#x27;t know how many people are doing that. And again, I&#x27;m not judging you if you&#x27;re doing that. I&#x27;m just saying that you, that&#x27;s a big alarm bell. And last but not least, I&#x27;ve discussed this before, but had to put it on the list &#x27;cause it&#x27;s modern, trendy, dating advice. It&#x27;s okay to look through your partner&#x27;s phone. If you have any doubts about your partner&#x27;s loyalty, go through their phone and see what you can find.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 42m 45s</span>
+          </div>
+          <p class="transcript-text">This is like a milder version of making a fake account and seeing if your partner cheats. That&#x27;s a little bit too diabolical going through the phone. I still, I do. Some people might disagree with me. I do see it as a breach of privacy. Now here&#x27;s the tricky thing though. If you don&#x27;t trust your partner to the point where you&#x27;d wanna check their phone, you either do not trust them to a point that, in my opinion, warrants a breakup. Or you have personal issues that are so severe that you can&#x27;t be a partner that respects your partner&#x27;s privacy. Listen, like I don&#x27;t want my partners going through my phone because sometimes I wanna text my mom and be like, so-and-so&#x27;s pissing me off.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 43m 26s</span>
+          </div>
+          <p class="transcript-text">And some would argue like, well you shouldn&#x27;t be having those conversations with your mom. You should be having those conversations with your partner. Yeah, but I&#x27;m a human being. Or sometimes I wanna text my friend and be like, oh man, like you know, my ex from five years ago just did this. I just saw it. It&#x27;s so crazy like, and I don&#x27;t need necessarily my partner to see that. Like it&#x27;s okay I think to have a little bit of privacy. Call me crazy. I personally believe in that. I&#x27;ve never went through a partner&#x27;s phone and I&#x27;ve never even been tempted to be honest because it feels so wrong to me. And if somebody wants to see something on my phone, I&#x27;ll just show them. But yeah, I don&#x27;t know. It just, it feels sneaky and it doesn&#x27;t feel like love to me.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 44m 7s</span>
+          </div>
+          <p class="transcript-text">And that&#x27;s my opinion. But again, some people might disagree with me. I know a lot of people think it&#x27;s okay. I don&#x27;t. But also I know that there are like, I&#x27;ve heard so many stories of people being like, thank God I checked my partner&#x27;s phone &#x27;cause they were cheating on me. And there was a bunch of proof. And when I hear stories like that, I&#x27;m like, fuck. Like maybe it&#x27;s not a bad idea. I don&#x27;t know. It&#x27;s really tricky to me. It&#x27;s a breach of privacy. It&#x27;s kind of disrespectful to me, to me kind of</p>
+        </article>
+        
+      </div>
+    </section>
+    
+    <section id="section-12" class="topic-section">
+      <div class="section-header">
+        <h2>Outro: Happy Early Valentine&#x27;s Day</h2>
+        <span class="section-time">44m 31s – 45m 53s</span>
+      </div>
+      <div class="utterance-list">
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 44m 31s</span>
+          </div>
+          <p class="transcript-text">Disrespects the relationship. If you don&#x27;t trust your partner to tell you about the conversations that they&#x27;re having and who they&#x27;re talking to and who they&#x27;re hanging out with and stuff like that. If you think you need to check their phone to see what they&#x27;re doing, why are you together like that? That&#x27;s a red flag. And checking the phone isn&#x27;t gonna fix it. Anyway, that&#x27;s all I got for today. If you&#x27;re listening to this when it&#x27;s uploaded, happy early Valentine&#x27;s Day. I hope you have a beautiful Valentine&#x27;s Day. And if you don&#x27;t have a Valentine lined up, consider me your Valentine and I&#x27;ll consider you mine. &#x27;cause I don&#x27;t have one at least at the time of recording this. Although things change and I record ahead of time. So maybe, maybe you guys, maybe Emma has a little Valentine. Probably not.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 45m 11s</span>
+          </div>
+          <p class="transcript-text">Probably not. No. Wait, I shouldn&#x27;t say that. I just knocked on wood. I think I will have a Valentine this year. Perhaps I&#x27;m recording this ahead of time enough that I might have a Valentine. Not a solid one, but maybe a little crush that could be a Valentine or something of the sort. I don&#x27;t know. We&#x27;ll see. Life is crazy and things happen fast and you never know what&#x27;s gonna happen. So I&#x27;m just gonna, you know. But either way, whether I end up finding a Valentine or not, you&#x27;re still my Valentine and I&#x27;m still, and I&#x27;m still yours. Happy Valentine&#x27;s Day, my love. You&#x27;re beautiful. No, you really are though. That&#x27;s all for today&#x27;s episode. I hope you enjoyed it. If you did, new episodes of anything Goes every Thursday. Watch on Spotify and YouTube. Listen anywhere on social media at anything Goes.</p>
+        </article>
+        
+        <article class="utterance" data-sponsor="false">
+          <div class="meta-bar">
+            <span class="timestamp">Emma · 45m 53s</span>
+          </div>
+          <p class="transcript-text">I&#x27;m on the internet at Emma Chamberlain. My coffee company exists and is called Chamberlain Coffee. Check it out if you want. I love you all. I appreciate you all. It&#x27;s always a joy. I&#x27;ll talk to you next week. Love you. Happy Valentine&#x27;s Day. Love you, bye.</p>
+        </article>
+        
+      </div>
+    </section>
+    
+  </main>
+
+<script>
+  const root = document.documentElement;
+  let currentSize = 20;
+
+  document.getElementById('fontInc').addEventListener('click', () => {
+    if (currentSize < 30) {
+      currentSize += 2;
+      root.style.setProperty('--font-size', currentSize + 'px');
+    }
+  });
+
+  document.getElementById('fontDec').addEventListener('click', () => {
+    if (currentSize > 14) {
+      currentSize -= 2;
+      root.style.setProperty('--font-size', currentSize + 'px');
+    }
+  });
+
+  const toggleAdBtn = document.getElementById('toggleAd');
+  let adsDimmed = false;
+  toggleAdBtn.addEventListener('click', () => {
+    adsDimmed = !adsDimmed;
+    toggleAdBtn.classList.toggle('active', adsDimmed);
+    document.querySelectorAll('.utterance.sponsor').forEach(el => {
+      el.classList.toggle('dimmed', adsDimmed);
+    });
+  });
+
+  // Store original text for safe search highlighting without altering content
+  const textEls = Array.from(document.querySelectorAll('.transcript-text'));
+  textEls.forEach(el => {
+    el.dataset.orig = el.textContent;
+  });
+
+  const searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim();
+    const lowerQ = q.toLowerCase();
+
+    document.querySelectorAll('.topic-section').forEach(sec => {
+      let visibleCount = 0;
+      sec.querySelectorAll('.utterance').forEach(card => {
+        const p = card.querySelector('.transcript-text');
+        const orig = p.dataset.orig;
+        if (!q) {
+          p.textContent = orig;
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          const idx = orig.toLowerCase().indexOf(lowerQ);
+          if (idx !== -1) {
+            const escaped = orig.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+            const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+            p.innerHTML = escaped.replace(new RegExp(escapedQ, 'gi'), m => `<mark>${m}</mark>`);
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            p.textContent = orig;
+            card.classList.add('hidden');
+          }
+        }
+      });
+      sec.classList.toggle('hidden', visibleCount === 0);
+    });
+  });
+</script>
+</body>
+</html>
