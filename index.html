@@ -164,49 +164,11 @@
 
   <script>
     // =================================================================
-    // [설정] 자동 감지가 안 될 경우 아래 두 줄에 본인 정보를 직접 입력하세요.
-    const MANUAL_OWNER = ""; // 예: "username"
-    const MANUAL_REPO  = ""; // 예: "repo-name" (username.github.io 라면 그대로 입력)
+    // [설정] ppun588.github.io/english/ 구조에 맞춰 기본값 설정됨
+    const MANUAL_OWNER = "ppun588";
+    const MANUAL_REPO  = "ppun588.github.io";
+    const FOLDER_PATH  = "english";
     // =================================================================
-
-    function detectRepoInfo() {
-      if (MANUAL_OWNER && MANUAL_REPO) {
-        return { owner: MANUAL_OWNER, repo: MANUAL_REPO };
-      }
-
-      const host = window.location.hostname;
-      const pathParts = window.location.pathname.split("/").filter(Boolean);
-
-      if (host.endsWith(".github.io")) {
-        const owner = host.replace(".github.io", "");
-        const repo = (pathParts.length > 0 && !pathParts[0].endsWith(".html"))
-          ? pathParts[0]
-          : `${owner}.github.io`;
-        return { owner, repo };
-      }
-
-      return null;
-    }
-
-    function getCurrentFolderPath() {
-      const parts = window.location.pathname.split("/").filter(Boolean);
-      const host = window.location.hostname;
-
-      let folderParts = parts;
-      if (parts.length > 0 && parts[parts.length - 1].endsWith(".html")) {
-        folderParts = parts.slice(0, -1);
-      }
-
-      if (host.endsWith(".github.io")) {
-        const owner = host.replace(".github.io", "");
-        const isUserSite = folderParts.length > 0 && folderParts[0] === `${owner}.github.io`;
-        if (!isUserSite && folderParts.length >= 1) {
-          folderParts = folderParts.slice(1);
-        }
-      }
-
-      return folderParts.join("/");
-    }
 
     function isCurrentIndexFile(name) {
       const lower = name.toLowerCase();
@@ -258,21 +220,12 @@
 
     async function loadFiles() {
       const statusEl = document.getElementById("status");
-      const repoInfo = detectRepoInfo();
-      const folderPath = getCurrentFolderPath() || "english";
-
-      if (!repoInfo) {
-        statusEl.className = "status error";
-        statusEl.innerHTML = "로컬 파일에서는 GitHub 정보를 자동 감지할 수 없습니다.<br>코드 상단의 <code>MANUAL_OWNER</code>와 <code>MANUAL_REPO</code>를 입력하거나 GitHub Pages에 업로드해 주세요.";
-        return;
-      }
-
-      const apiUrl = `https://api.github.com/repos/${repoInfo.owner}/${repoInfo.repo}/contents/${folderPath}`;
+      const apiUrl = `https://api.github.com/repos/${MANUAL_OWNER}/${MANUAL_REPO}/contents/${FOLDER_PATH}`;
 
       try {
         const res = await fetch(apiUrl);
         if (!res.ok) {
-          throw new Error(`HTTP ${res.status} (${repoInfo.owner}/${repoInfo.repo}/${folderPath})`);
+          throw new Error(`HTTP ${res.status} (${MANUAL_OWNER}/${MANUAL_REPO}/${FOLDER_PATH})`);
         }
 
         const data = await res.json();
@@ -287,7 +240,7 @@
         renderList(allFiles);
       } catch (err) {
         statusEl.className = "status error";
-        statusEl.innerHTML = `파일 목록을 불러오지 못했습니다.<br><small>${err.message}</small><br><br>저장소가 <strong>Public</strong>인지, <code>${folderPath}</code> 폴더 경로가 맞는지 확인해 주세요.`;
+        statusEl.innerHTML = `파일 목록을 불러오지 못했습니다.<br><small>${err.message}</small><br><br>저장소가 <strong>Public</strong>인지, <code>${MANUAL_REPO}/${FOLDER_PATH}</code> 경로가 맞는지 확인해 주세요.`;
       }
     }
 
